@@ -267,6 +267,7 @@ alias la='ls -la'
 alias reload='exec zsh'
 alias d='dirs -v | head -20'
 alias -- -='cd -'
+alias cc="claude"
 for i ({1..9}) alias "$i"="cd +$i"; unset i
 
 function brew() {
