@@ -15,3 +15,6 @@ opt.updatetime = 200
 
 -- True color (LazyVim sets this, explicit for tmux interop)
 opt.termguicolors = true
+
+-- Shorter timeout for mapped sequences (snappier leader)
+opt.timeoutlen = 300

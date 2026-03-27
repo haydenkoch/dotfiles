@@ -1,5 +1,11 @@
 return {
-  { "Mofiqul/dracula.nvim" },
+  {
+    "Mofiqul/dracula.nvim",
+    opts = {
+      italic_comment = true,
+      transparent_bg = true,
+    },
+  },
   {
     "LazyVim/LazyVim",
     opts = {
