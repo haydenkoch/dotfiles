@@ -272,12 +272,21 @@ for i ({1..9}) alias "$i"="cd +$i"; unset i
 
 function brew() {
   command brew "$@"
-  case "$1" in
-    install|uninstall|remove|reinstall|upgrade)
-      command brew bundle dump --force --file="${HOME}/.Brewfile"
-      print -P "%F{green}✓%f Brewfile updated" >&2
-      ;;
-  esac
+  local exit_code=$?
+
+  if (( exit_code == 0 )); then
+    case "$1" in
+      install|uninstall|remove|reinstall|upgrade)
+        if command brew bundle dump --force --file="${HOME}/.Brewfile" >/dev/null 2>&1; then
+          print -P "%F{green}✓%f Brewfile updated" >&2
+        else
+          print -P "%F{yellow}Warning:%f Brewfile dump failed" >&2
+        fi
+        ;;
+    esac
+  fi
+
+  return $exit_code
 }
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
