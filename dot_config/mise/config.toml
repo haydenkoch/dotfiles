@@ -1,4 +1,8 @@
 [tools]
 node = "lts"
+bun = "latest"
 pnpm = "latest"
 rust = "latest"
+python = "3.12"
+uv = "latest"
+go = "latest"
