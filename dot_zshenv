@@ -9,5 +9,5 @@ export GNUPGHOME="${HOME}/.config/gnupg"
 export ANSIBLE_HOME="${HOME}/.config/ansible"
 export GEM_HOME="${HOME}/.config/gem"
 typeset -U PATH
-export MISE_IGNORED_CONFIG_PATHS="${HOME}/.local/share/chezmoi"                                    # ← add this
-export PATH="${HOME}/.local/share/mise/shims:${PATH}"
+export MISE_IGNORED_CONFIG_PATHS="${HOME}/.local/share/chezmoi"
+export PATH="${HOME}/.bun/bin:${HOME}/.local/share/mise/shims:${PATH}"

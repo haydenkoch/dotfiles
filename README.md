@@ -26,7 +26,7 @@ A hand-built zsh config that's faster than bare zsh with no plugins. No oh-my-zs
 - 🔤 Fuzzy command-not-found — swap detection (`gti` → `git`), fzf fuzzy fallback, install hints
 - ⌨️ Ctrl+F fix — re-runs last mistyped command with correction
 - 🗂️ `tmp` workspace system — throwaway directories with fzf picker, auto-cleaned on reboot
-- 🍺 Auto Brewfile sync — `brew install` automatically updates the Brewfile
+- 🍺 Curated Brewfile — persistent packages are declared intentionally
 - 📌 Directory bookmarks — `~code`, `~dots`, `~dl`, `~tmp`
 - 🔢 Directory stack — `d` to view, `1`-`9` to jump
 - 🛡️ Safety — `NO_CLOBBER`, `NO_RM_STAR_SILENT`
@@ -165,7 +165,9 @@ tmp clean         # delete all workspaces
 
 ### Brewfile Sync
 
-The Brewfile updates automatically on any `brew install`, `brew uninstall`, or `brew upgrade`. No manual steps needed.
+`~/.config/Brewfile` is the only package source of truth. Update it intentionally
+when a package should be installed on another Mac. `~/.Brewfile` is a generated
+inventory snapshot and is not used for bootstrap or restore.
 
 To restore packages on a new machine:
 

@@ -41,13 +41,17 @@ export PNPM_HOME="${HOME}/Library/pnpm"
 export BUILDKIT_COLORS="run=189,147,249:cancel=241,250,140:error=255,85,85:warning=241,250,140"
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
 export FZF_DEFAULT_OPTS="--color=fg:${C_FG},bg:${C_BG},hl:${C_PURPLE} --color=fg+:${C_FG},bg+:#44475a,hl+:${C_PURPLE} --color=info:${C_ORANGE},prompt:${C_GREEN},pointer:${C_PINK} --color=marker:${C_PINK},spinner:${C_ORANGE},header:${C_COMMENT}"
-export PATH="$HOME/.bun/bin:$PATH"
+
+[[ -d "${ZDOTDIR}/generated" ]] || mkdir -p "${ZDOTDIR}/generated"
+source "${ZDOTDIR}/generated/bundle.zsh"
+
+source "${ZDOTDIR}/keybindings.zsh"
 
 # ── PATH ──────────────────────────────────────────────
 path=(
+  "${HOME}/.bun/bin"
   "${HOME}/.local/bin"
   "${PNPM_HOME}"
-
   $path
 )
 typeset -U path
@@ -202,8 +206,11 @@ PROMPT='${_prompt_venv}${_prompt_ssh}${_prompt_dir_icon}%F{magenta}%3~%f${_promp
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 #  KEY BINDINGS
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-bindkey '^[[A' history-beginning-search-backward
-bindkey '^[[B' history-beginning-search-forward
+# Up/Down: atuin binds these in keybindings.zsh (after bundle); skip if present
+if ! (( $+widgets[atuin-up-search] )); then
+  bindkey '^[[A' history-beginning-search-backward
+  bindkey '^[[B' history-beginning-search-forward
+fi
 bindkey '^A'   beginning-of-line
 bindkey '^E'   end-of-line
 bindkey '^W'   backward-kill-word
@@ -269,25 +276,6 @@ alias d='dirs -v | head -20'
 alias -- -='cd -'
 alias cc="claude"
 for i ({1..9}) alias "$i"="cd +$i"; unset i
-
-function brew() {
-  command brew "$@"
-  local exit_code=$?
-
-  if (( exit_code == 0 )); then
-    case "$1" in
-      install|uninstall|remove|reinstall|upgrade)
-        if command brew bundle dump --force --file="${HOME}/.Brewfile" >/dev/null 2>&1; then
-          print -P "%F{green}✓%f Brewfile updated" >&2
-        else
-          print -P "%F{yellow}Warning:%f Brewfile dump failed" >&2
-        fi
-        ;;
-    esac
-  fi
-
-  return $exit_code
-}
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 #  COMMAND NOT FOUND
@@ -426,7 +414,6 @@ zstyle ":completion:*" cache-path "${ZDOTDIR}/compcache"
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 source "${ZDOTDIR}/plugins/zsh-defer/zsh-defer.plugin.zsh"
 
-zsh-defer source "${ZDOTDIR}/generated/bundle.zsh"
 zsh-defer -c 'source /opt/homebrew/opt/gitstatus/gitstatus.plugin.zsh && gitstatus_start -s -1 -u -1 -c -1 -d -1 MY'
 zsh-defer -c 'autoload -Uz compinit && compinit -C -d "${ZDOTDIR}/zcompdump" && compdef _tmp_completions tmp'
 zsh-defer -c 'source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh; ZSH_AUTOSUGGEST_STRATEGY=(history completion)'
