@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+source "$(dirname "$0")/lib/common.sh"
+
+section "Homebrew cleanup preview"
+if has brew; then
+  run "brew cleanup --dry-run" brew cleanup --dry-run
+  run "brew autoremove --dry-run" brew autoremove --dry-run
+fi
+
+section "mise runtimes"
+if has mise; then
+  run "Installed runtimes" mise ls
+  run "Outdated runtimes" mise outdated
+fi
+
+section "Container storage"
+if has docker; then
+  run "Docker disk usage" docker system df
+elif has orb; then
+  run "OrbStack status" orb status
+else
+  printf 'No Docker-compatible CLI detected.\n'
+fi

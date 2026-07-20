@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+source "$(dirname "$0")/lib/common.sh"
+
+printf 'Mac Ops bootstrap plan:\n'
+printf '  1. Verify Homebrew and Xcode Command Line Tools\n'
+printf '  2. Install chezmoi if missing\n'
+printf '  3. Install packages from %s\n' "${BREWFILE}"
+printf '  4. Initialize and apply %s\n' "${CHEZMOI_SOURCE}"
+printf '  5. Run repository validation\n'
+
+if [[ "${1:-}" != "--apply" ]]; then
+  printf '\nPlan only. Re-run with --apply after review.\n'
+  exit 0
+fi
+
+xcode-select -p >/dev/null 2>&1 || {
+  printf 'Xcode Command Line Tools are required. Run: xcode-select --install\n' >&2
+  exit 1
+}
+
+command -v brew >/dev/null 2>&1 || {
+  printf 'Homebrew is required. Install it from https://brew.sh and re-run.\n' >&2
+  exit 1
+}
+
+command -v chezmoi >/dev/null 2>&1 || brew install chezmoi
+brew bundle install --file="${BREWFILE}" --no-upgrade
+chezmoi --source "${CHEZMOI_SOURCE}" --working-tree "${MACOPS_ROOT}" init --apply
+"${MACOPS_ROOT}/tests/smoke-test"

@@ -1,0 +1,15 @@
+# Expand $HOME before comparing. These paths are never automatic cleanup targets.
+$HOME/dev
+$HOME/Documents
+$HOME/Desktop
+$HOME/Pictures
+$HOME/Movies
+$HOME/Music
+$HOME/Library/Mobile Documents
+$HOME/Library/CloudStorage
+$HOME/.ssh
+$HOME/.config
+$HOME/.local/share/chezmoi
+$HOME/dev/mac-ops
+$HOME/Library/Keychains
+$HOME/Library/Application Support/1Password

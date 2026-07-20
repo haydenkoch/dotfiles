@@ -1,0 +1,9 @@
+sourceDir = "{{ .chezmoi.homeDir }}/dev/mac-ops/dotfiles"
+workingTree = "{{ .chezmoi.homeDir }}/dev/mac-ops"
+
+[git]
+  autoCommit = false
+  autoPush = false
+[edit]
+    command = "code"
+    args = ["--wait"]

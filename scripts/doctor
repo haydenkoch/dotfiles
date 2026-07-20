@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+source "$(dirname "$0")/lib/common.sh"
+
+section "Repository"
+run "Git status" git -C "${MACOPS_ROOT}" status --short --branch
+run "Repository validation" "${MACOPS_ROOT}/tests/smoke-test"
+
+section "System"
+run "macOS" sw_vers
+run "Root filesystem" df -h /
+
+section "Homebrew"
+if has brew; then
+  run "brew doctor" brew doctor
+  run "Declared packages" brew bundle check --file="${BREWFILE}"
+else
+  printf 'Homebrew is not installed.\n'
+fi
+
+section "Chezmoi"
+if has chezmoi; then
+  run "chezmoi doctor" chezmoi --source "${CHEZMOI_SOURCE}" --working-tree "${MACOPS_ROOT}" doctor
+  run "chezmoi status" chezmoi --source "${CHEZMOI_SOURCE}" --working-tree "${MACOPS_ROOT}" status
+else
+  printf 'chezmoi is not installed.\n'
+fi

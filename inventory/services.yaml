@@ -1,0 +1,6 @@
+version: 1
+
+expected_user_services: []
+expected_system_services: []
+
+# This inventory is intentionally empty until services are audited and approved.

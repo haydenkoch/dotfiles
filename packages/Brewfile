@@ -1,5 +1,5 @@
-# This is the curated package manifest and the only Brewfile source of truth.
-# Update it intentionally when a package should be installed on another Mac.
+# This file is the only package source of truth.
+# Update it intentionally when software should be installed on another Mac.
 
 tap "nikitabobko/tap"
 tap "romkatv/gitstatus"

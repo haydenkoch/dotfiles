@@ -1,0 +1,13 @@
+version: 1
+name: MBP
+role: primary-development
+inherits: defaults.yaml
+
+expected_shell: /bin/zsh
+
+applications:
+  required:
+    - 1Password
+    - Codex
+    - Ghostty
+    - OrbStack

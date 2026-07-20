@@ -1,0 +1,12 @@
+version: 1
+
+required:
+  - 1Password
+  - Codex
+  - Ghostty
+  - OrbStack
+
+optional: []
+retired: []
+
+# Add an application to retired only after its data and replacement are reviewed.

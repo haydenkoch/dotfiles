@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+source "$(dirname "$0")/lib/common.sh"
+
+section "Application last-use inventory"
+printf 'last_used\tsize_kib\tapplication\n'
+
+roots=(/Applications)
+[[ -d "${HOME}/Applications" ]] && roots+=("${HOME}/Applications")
+
+find "${roots[@]}" -maxdepth 2 -type d -name '*.app' -prune -print0 2>/dev/null |
+  while IFS= read -r -d '' app; do
+    last_used=$(mdls -raw -name kMDItemLastUsedDate "$app" 2>/dev/null || printf 'unknown')
+    size_kib=$(du -sk "$app" 2>/dev/null | awk '{print $1}')
+    printf '%s\t%s\t%s\n' "${last_used:-unknown}" "${size_kib:-unknown}" "$app"
+  done | sort
+
+printf '\nLast-use metadata is advisory. This command never removes applications.\n'

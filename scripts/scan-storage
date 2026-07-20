@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+source "$(dirname "$0")/lib/common.sh"
+
+section "Selected home-directory sizes"
+for path in \
+  "${HOME}/Downloads" \
+  "${HOME}/Desktop" \
+  "${HOME}/Documents" \
+  "${HOME}/dev" \
+  "${HOME}/Library/Caches"; do
+  [[ -e "$path" ]] && du -sh "$path" 2>/dev/null || true
+done
+
+section "Downloads older than 60 days and larger than 100 MiB"
+if [[ -d "${HOME}/Downloads" ]]; then
+  find "${HOME}/Downloads" -type f -mtime +60 -size +100M -print0 2>/dev/null |
+    while IFS= read -r -d '' path; do
+      bytes=$(stat -f '%z' "$path" 2>/dev/null || printf '0')
+      printf '%s\t%s\n' "$bytes" "$path"
+    done | sort -nr | head -50
+fi
+
+section "Largest node_modules directories"
+if [[ -d "${HOME}/dev" ]]; then
+  find "${HOME}/dev" -type d -name node_modules -prune -print0 2>/dev/null |
+    while IFS= read -r -d '' path; do
+      kib=$(du -sk "$path" 2>/dev/null | awk '{print $1}')
+      [[ -n "$kib" ]] && printf '%s\t%s\n' "$kib" "$path"
+    done | sort -nr | head -30
+fi
