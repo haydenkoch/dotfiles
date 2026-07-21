@@ -8,8 +8,14 @@ for path in \
   "${root}/AGENTS.md" \
   "${root}/packages/Brewfile" \
   "${source_dir}/.chezmoi.toml.tmpl" \
+  "${root}/machines/MBP.yaml" \
+  "${root}/config/cleanup-policy.yaml" \
   "${root}/config/protected-paths.txt"; do
   [[ -f "$path" ]] || { printf 'Missing required file: %s\n' "$path" >&2; exit 1; }
+done
+
+for script in check status; do
+  [[ -x "${root}/scripts/${script}" ]] || { printf 'Script is not executable: scripts/%s\n' "$script" >&2; exit 1; }
 done
 
 for script in "${root}"/scripts/*; do
@@ -24,5 +30,8 @@ bash -n <(chezmoi --source "${source_dir}" --working-tree "${root}" execute-temp
 brew bundle list --file="${root}/packages/Brewfile" >/dev/null
 git -C "$root" diff --check
 rg -q '\$HOME/dev/mac-ops' "${root}/config/protected-paths.txt"
+rg -q 'OLD_DOWNLOAD_DAYS' "${root}/scripts/scan-storage"
+! rg -q 'find .*HOME}/dev' "${root}/scripts/scan-storage"
+rg -q '^status:' "${root}/justfile"
 
 printf 'Mac Ops smoke test passed.\n'

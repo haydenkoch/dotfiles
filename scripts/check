@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+source "$(dirname "$0")/lib/common.sh"
+
+area="${1:-repository}"
+
+case "$area" in
+  repository)
+    exec "${MACOPS_ROOT}/tests/smoke-test"
+    ;;
+  packages)
+    if ! has brew; then
+      printf 'Homebrew is not installed.\n' >&2
+      exit 1
+    fi
+    exec brew bundle check --no-upgrade --verbose --file="${BREWFILE}"
+    ;;
+  dotfiles)
+    if ! has chezmoi; then
+      printf 'chezmoi is not installed.\n' >&2
+      exit 1
+    fi
+    exec chezmoi --source "${CHEZMOI_SOURCE}" --working-tree "${MACOPS_ROOT}" status
+    ;;
+  security)
+    machine=$(machine_file)
+    [[ -f "$machine" ]] || { printf 'No machine manifest found.\n' >&2; exit 1; }
+    failures=0
+
+    expected_shell=$(yaml_value "$machine" expected_shell)
+    if [[ -n "$expected_shell" && "${SHELL:-unknown}" == "$expected_shell" ]]; then
+      printf 'Shell: OK (%s)\n' "$expected_shell"
+    else
+      printf 'Shell: expected %s, found %s\n' "${expected_shell:-not declared}" "${SHELL:-unknown}"
+      failures=$((failures + 1))
+    fi
+
+    filevault=$(fdesetup status 2>&1 || true)
+    if [[ "$(yaml_value "$machine" filevault)" == "required" && "$filevault" == *"FileVault is On"* ]]; then
+      printf 'FileVault: OK (on)\n'
+    else
+      printf 'FileVault: REVIEW (%s)\n' "$filevault"
+      failures=$((failures + 1))
+    fi
+
+    firewall=$(/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate 2>&1 || true)
+    if [[ "$(yaml_value "$machine" firewall)" == "required" && "$firewall" == *"enabled"* ]]; then
+      printf 'Firewall: OK (on)\n'
+    else
+      printf 'Firewall: REVIEW (%s)\n' "$firewall"
+      failures=$((failures + 1))
+    fi
+
+    if launchctl print system/com.openssh.sshd >/dev/null 2>&1; then
+      printf 'Remote login: REVIEW (sshd is running)\n'
+      failures=$((failures + 1))
+    else
+      printf 'Remote login: not running (disabled state requires administrator access to confirm)\n'
+    fi
+
+    exit "$failures"
+    ;;
+  storage)
+    exec "${MACOPS_ROOT}/scripts/scan-storage"
+    ;;
+  *)
+    printf 'Unknown check: %s\nUse: repository, packages, dotfiles, security, or storage.\n' "$area" >&2
+    exit 2
+    ;;
+esac

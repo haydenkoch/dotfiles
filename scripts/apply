@@ -4,7 +4,7 @@ set -euo pipefail
 source "$(dirname "$0")/lib/common.sh"
 
 printf '## Homebrew plan\n'
-brew bundle check --file="${BREWFILE}" || true
+brew bundle check --no-upgrade --verbose --file="${BREWFILE}" 2>&1 || true
 
 printf '\n## Chezmoi plan\n'
 chezmoi --source "${CHEZMOI_SOURCE}" --working-tree "${MACOPS_ROOT}" diff || true

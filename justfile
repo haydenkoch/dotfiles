@@ -3,6 +3,9 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 default:
     @just --list
 
+status:
+    ./scripts/status
+
 audit:
     ./scripts/audit
 
@@ -21,11 +24,14 @@ dev-cleanup:
 cleanup-plan:
     ./scripts/cleanup-plan
 
-check:
-    ./tests/smoke-test
+check area="repository":
+    ./scripts/check {{area}}
+
+plan:
+    ./scripts/apply
 
 apply-plan:
-    ./scripts/apply
+    @just plan
 
 apply:
     ./scripts/apply --apply

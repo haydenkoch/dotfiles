@@ -3,8 +3,10 @@ set -uo pipefail
 
 source "$(dirname "$0")/lib/common.sh"
 
-section "Application last-use inventory"
+section "Applications not used for ${STALE_APPLICATION_DAYS} days"
 printf 'last_used\tsize_kib\tapplication\n'
+
+cutoff_epoch=$(date -v-"${STALE_APPLICATION_DAYS}"d '+%s')
 
 roots=(/Applications)
 [[ -d "${HOME}/Applications" ]] && roots+=("${HOME}/Applications")
@@ -13,7 +15,10 @@ find "${roots[@]}" -maxdepth 2 -type d -name '*.app' -prune -print0 2>/dev/null 
   while IFS= read -r -d '' app; do
     last_used=$(mdls -raw -name kMDItemLastUsedDate "$app" 2>/dev/null || printf 'unknown')
     size_kib=$(du -sk "$app" 2>/dev/null | awk '{print $1}')
-    printf '%s\t%s\t%s\n' "${last_used:-unknown}" "${size_kib:-unknown}" "$app"
+    last_used_epoch=$(date -j -f '%Y-%m-%d %H:%M:%S %z' "$last_used" '+%s' 2>/dev/null || printf '0')
+    if [[ "$last_used_epoch" -eq 0 || "$last_used_epoch" -le "$cutoff_epoch" ]]; then
+      printf '%s\t%s\t%s\n' "${last_used:-unknown}" "${size_kib:-unknown}" "$app"
+    fi
   done | sort
 
-printf '\nLast-use metadata is advisory. This command never removes applications.\n'
+printf '\nLast-use metadata is advisory and unknown dates are included. This command never removes applications.\n'

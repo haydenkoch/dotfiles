@@ -18,7 +18,7 @@ second Brewfile. The compatibility paths `~/.Brewfile` and
 
 ## Operating model
 
-1. Inspect current state.
+1. Start with `just status`, then run only the focused check it identifies.
 2. Explain the specific discrepancy or likely cause.
 3. Show the exact proposed targets and commands.
 4. Prefer reversible, idempotent changes.

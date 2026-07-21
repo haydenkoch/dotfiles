@@ -7,22 +7,24 @@ Hayden's Macs through Codex.
 
 - `dotfiles/` — chezmoi-managed user configuration
 - `packages/Brewfile` — applications, command-line tools, and fonts
-- `machines/` and `inventory/` — declared desired state
+- `machines/MBP.yaml` — machine-specific expectations
 - `scripts/` — bootstrap, apply, diagnostics, and read-only cleanup scans
 - `runbooks/` — repeatable troubleshooting and recovery procedures
 
 ## Daily commands
 
 ```bash
-just audit          # broad read-only system inventory
-just doctor         # focused health checks
-just storage        # large and old file candidates
-just stale-apps     # application last-use inventory
-just dev-cleanup    # development cache and container inventory
-just cleanup-plan   # write a timestamped proposal; deletes nothing
-just check          # validate repository declarations
-just apply-plan     # show package and dotfile differences
+just status             # short Mac/repository overview; start here
+just check packages     # explain package differences
+just check dotfiles     # explain managed-file differences
+just check security     # compare safe security checks with machines/MBP.yaml
+just check storage      # show policy-based storage evidence
+just check              # validate the repository itself
+just plan               # show package and dotfile changes; applies nothing
 ```
+
+Longer investigations remain available as `just audit`, `just doctor`,
+`just stale-apps`, `just dev-cleanup`, and `just cleanup-plan`.
 
 Mutation is explicit:
 
@@ -32,7 +34,8 @@ just apply
 
 `just apply` asks for confirmation before running Homebrew Bundle or chezmoi
 apply. Cleanup has no automatic apply command: Codex must review a generated
-plan with the user first.
+plan with the user first. Cleanup thresholds come from
+`config/cleanup-policy.yaml`.
 
 ## New Mac
 

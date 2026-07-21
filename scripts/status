@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+source "$(dirname "$0")/lib/common.sh"
+
+printf 'Mac Ops status\n'
+
+changes=$(git -C "${MACOPS_ROOT}" status --porcelain | wc -l | tr -d ' ')
+branch=$(git -C "${MACOPS_ROOT}" branch --show-current)
+ahead=0
+if git -C "${MACOPS_ROOT}" rev-parse --abbrev-ref '@{upstream}' >/dev/null 2>&1; then
+  ahead=$(git -C "${MACOPS_ROOT}" rev-list --count '@{upstream}..HEAD')
+fi
+printf 'Repository: %s changed, %s ahead (%s)\n' "$changes" "$ahead" "$branch"
+
+if has brew; then
+  package_output=$(brew bundle check --no-upgrade --verbose --file="${BREWFILE}" 2>&1 || true)
+  missing=$(printf '%s\n' "$package_output" | awk '/^→ / { count++ } END { print count + 0 }')
+  if [[ "$missing" -eq 0 ]]; then
+    printf 'Packages: in sync\n'
+  else
+    printf 'Packages: %s missing (run: just check packages)\n' "$missing"
+  fi
+else
+  printf 'Packages: Homebrew unavailable\n'
+fi
+
+if has chezmoi; then
+  dotfile_output=$(chezmoi --source "${CHEZMOI_SOURCE}" --working-tree "${MACOPS_ROOT}" status 2>&1 || true)
+  dotfile_changes=$(printf '%s\n' "$dotfile_output" | awk 'NF { count++ } END { print count + 0 }')
+  if [[ "$dotfile_changes" -eq 0 ]]; then
+    printf 'Dotfiles: in sync\n'
+  else
+    printf 'Dotfiles: %s differences (run: just check dotfiles)\n' "$dotfile_changes"
+  fi
+else
+  printf 'Dotfiles: chezmoi unavailable\n'
+fi
+
+security_output=$("${MACOPS_ROOT}/scripts/check" security 2>&1 || true)
+security_reviews=$(printf '%s\n' "$security_output" | awk '/REVIEW/ { count++ } END { print count + 0 }')
+if [[ "$security_reviews" -eq 0 ]]; then
+  printf 'Security: declared checks pass\n'
+else
+  printf 'Security: %s review item(s) (run: just check security)\n' "$security_reviews"
+fi
+
+download_count=0
+download_bytes=0
+if [[ -d "${HOME}/Downloads" ]]; then
+  while IFS= read -r -d '' path; do
+    bytes=$(stat -f '%z' "$path" 2>/dev/null || printf '0')
+    download_count=$((download_count + 1))
+    download_bytes=$((download_bytes + bytes))
+  done < <(find "${HOME}/Downloads" -type f -mtime "+${OLD_DOWNLOAD_DAYS}" -size "+${LARGE_FILE_MEGABYTES}M" -print0 2>/dev/null)
+fi
+download_gib=$(awk -v bytes="$download_bytes" 'BEGIN { printf "%.1f", bytes / 1073741824 }')
+printf 'Storage: %s old large download(s), %s GiB (run: just check storage)\n' "$download_count" "$download_gib"
