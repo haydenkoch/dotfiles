@@ -103,7 +103,7 @@ That's it. Full environment in 4 steps.
 │   │   ├── .zprofile                ← Homebrew shellenv
 │   │   ├── project-icons.zsh        ← project type detection rules
 │   │   ├── tmp.zsh                  ← workspace system
-│   │   ├── local.zsh                ← machine overrides (not tracked)
+│   │   ├── local.zsh                ← seeded once, then machine-owned
 │   │   ├── plugins/zsh-defer/       ← deferred loading
 │   │   └── generated/               ← auto-built cache (not tracked)
 │   │       ├── bundle.zsh           ← combined tool inits
@@ -200,7 +200,9 @@ git add -A && git commit -m "description" && git push
 
 ### Machine-Local Overrides
 
-Create `~/.config/zsh/local.zsh` for per-machine customizations. This file is sourced but never tracked by chezmoi.
+Chezmoi creates `~/.config/zsh/local.zsh` only when it is missing. The initial
+portable integrations are tracked, but later machine-specific edits are never
+overwritten.
 
 ```bash
 # example: work machine PATH

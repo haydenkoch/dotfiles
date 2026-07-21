@@ -6,3 +6,5 @@ rust = "latest"
 python = "3.12"
 uv = "latest"
 go = "latest"
+dotnet = { version = "10.0.5", runtime = "aspnetcore" }
+"npm:@earendil-works/pi-coding-agent" = "latest"

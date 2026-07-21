@@ -26,6 +26,11 @@ done
 zsh -n "${source_dir}/dot_zshenv"
 zsh -n "${source_dir}/dot_config/zsh/dot_zshrc"
 zsh -n "${source_dir}/dot_config/zsh/keybindings.zsh"
+zsh -n "${source_dir}/dot_config/zsh/create_local.zsh"
+jq empty "${source_dir}/dot_config/private_karabiner/create_private_karabiner.json"
+if command -v ghostty >/dev/null 2>&1; then
+  ghostty +validate-config --config-file="${source_dir}/dot_config/ghostty/config"
+fi
 bash -n <(chezmoi --source "${source_dir}" --working-tree "${root}" execute-template < "${source_dir}/run_onchange_after_20-zsh-cache.sh.tmpl")
 brew bundle list --file="${root}/packages/Brewfile" >/dev/null
 git -C "$root" diff --check

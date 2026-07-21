@@ -277,6 +277,9 @@ alias -- -='cd -'
 alias cc="claude"
 for i ({1..9}) alias "$i"="cd +$i"; unset i
 
+# Created once by chezmoi, then owned by this machine.
+[[ -r "${ZDOTDIR}/local.zsh" ]] && source "${ZDOTDIR}/local.zsh"
+
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 #  COMMAND NOT FOUND
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

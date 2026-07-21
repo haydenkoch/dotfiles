@@ -3,7 +3,7 @@
 
 # ── Font ──────────────────────────────────────────────
 font-family = FiraCode Nerd Font
-font-size = 12
+font-size = 13
 font-thicken = true
 adjust-cell-height = 2
 font-feature = calt
@@ -12,9 +12,13 @@ grapheme-width-method = unicode
 
 # ── Theme ─────────────────────────────────────────────
 theme = dracula
-background-opacity = 0.92
+background-opacity = 0.96
 background-blur-radius = 20
-minimum-contrast = 1.1
+# Keep text legible without changing the Dracula palette.
+minimum-contrast = 3.0
+split-divider-color = #44475a
+selection-background = #44475a
+selection-foreground = #f8f8f2
 
 # ── Window ────────────────────────────────────────────
 # Tabs integrated into titlebar (requires window-decoration = true)
@@ -43,10 +47,11 @@ macos-option-as-alt = true
 
 # ── Input ─────────────────────────────────────────────
 mouse-hide-while-typing = true
+# Make Option+Backspace delete a word correctly in Pi.
+keybind = alt+backspace=text:\x1b\x7f
 
 # ── Clipboard ─────────────────────────────────────────
-copy-on-select = clipboard
-clipboard-paste-protection = false
+clipboard-paste-protection = true
 
 # ── Scrollback ────────────────────────────────────────
 scrollback-limit = 100000
