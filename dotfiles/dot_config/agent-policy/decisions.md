@@ -100,8 +100,8 @@ to D-004 were revised in place and D-011 onward were added.
   and is the only automatic recall. T3 thread history is a searchable archive,
   not memory.
 - Why: Claude auto memory is Mac-local and Claude-only, and T3 scratch threads
-  each get a new memory directory that never loads again (32 directories, mostly
-  orphaned). Codex memory had grown to 852 KB plus 1.2 MB of raw notes that
+  each get a new memory directory that never loads again (38 directories, 11
+  of them empty). Codex memory had grown to 852 KB plus 1.2 MB of raw notes that
   cannot be edited by hand. Both vendors say required rules belong in
   AGENTS.md or CLAUDE.md, not memory. Hindsight is shared by both agents, scoped
   per project, read-only and capped at 7,500 characters.
@@ -270,7 +270,7 @@ to D-004 were revised in place and D-011 onward were added.
   enabled = false` and move the duplicate Firecrawl copies out of
   ~/.codex/skills. The Codex electronics pack stays. Fix or remove the
   two MCP servers that fail to connect (aws-mcp, haydenos-builder). Global
-  instructions stay under about 6 KB.
+  instructions stay under about 7 KB.
 - Why: a trivial call from an empty directory cost about 38K prompt tokens. The
   skill listing is capped at 1% of the window (about 40K characters on a 1M
   model), and the deduplicated listing already exceeds it, so descriptions get
@@ -370,3 +370,18 @@ to D-004 were revised in place and D-011 onward were added.
   and hooks that never run because `core.hooksPath` was unset.
 - Rejected: a GitHub template repo per stack (more to maintain for one person);
   automatic remote repo creation.
+
+## D-020 Verify UI outside the in-app browser pane
+
+- Status: accepted, 2026-10-08. Harvested from automatic memory before it was
+  archived.
+- Decision: UI checks run in a Playwright Chromium session (through npx when
+  Chrome is absent). The in-app browser pane is for showing the user a page,
+  not for evidence.
+- Why: four separate memory notes (collab-gis, GIS-Weather-Hub, timesheets,
+  web-gis) recorded the same failures: the pane never completes module-worker
+  requests to localhost, so MapLibre maps hang; it reports `document.hidden`
+  as true, which stops some layers drawing; and new preview tabs have no
+  sign-in session.
+- Rejected: per-repo workarounds such as overriding `document.hidden` in a
+  local harness.
