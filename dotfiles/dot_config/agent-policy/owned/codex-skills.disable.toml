@@ -1,0 +1,94 @@
+# Append to ~/.codex/config.toml. Hides the AWS skill pack from Codex (D-014).
+# Re-enable one by deleting its block.
+
+[[skills.config]]
+name = "amazon-bedrock"
+enabled = false
+
+[[skills.config]]
+name = "aws-ai-ml"
+enabled = false
+
+[[skills.config]]
+name = "aws-auth"
+enabled = false
+
+[[skills.config]]
+name = "aws-billing-and-cost-management"
+enabled = false
+
+[[skills.config]]
+name = "aws-blocks"
+enabled = false
+
+[[skills.config]]
+name = "aws-cdk"
+enabled = false
+
+[[skills.config]]
+name = "aws-cloudformation"
+enabled = false
+
+[[skills.config]]
+name = "aws-compute"
+enabled = false
+
+[[skills.config]]
+name = "aws-containers"
+enabled = false
+
+[[skills.config]]
+name = "aws-database"
+enabled = false
+
+[[skills.config]]
+name = "aws-deployment"
+enabled = false
+
+[[skills.config]]
+name = "aws-iam"
+enabled = false
+
+[[skills.config]]
+name = "aws-messaging-and-streaming"
+enabled = false
+
+[[skills.config]]
+name = "aws-networking"
+enabled = false
+
+[[skills.config]]
+name = "aws-observability"
+enabled = false
+
+[[skills.config]]
+name = "aws-sdk-js-v3-usage"
+enabled = false
+
+[[skills.config]]
+name = "aws-sdk-python-usage"
+enabled = false
+
+[[skills.config]]
+name = "aws-sdk-swift-usage"
+enabled = false
+
+[[skills.config]]
+name = "aws-security"
+enabled = false
+
+[[skills.config]]
+name = "aws-serverless"
+enabled = false
+
+[[skills.config]]
+name = "aws-storage"
+enabled = false
+
+[[skills.config]]
+name = "launch-with-aws"
+enabled = false
+
+[[skills.config]]
+name = "signing-in-to-aws"
+enabled = false

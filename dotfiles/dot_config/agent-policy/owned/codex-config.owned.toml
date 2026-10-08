@@ -1,0 +1,36 @@
+# Keys this policy owns in ~/.codex/config.toml. Merge them in; leave
+# [projects.*], [plugins.*], [mcp_servers.*], [marketplaces.*], [desktop.*],
+# [hooks.*] and [[skills.config]] exactly as they are.
+# Codex owns only threads the user starts in Codex (D-001). Claude reaches Sol
+# through the sol-review skill, which passes its own flags (D-012).
+model = "gpt-6.1-sol"
+model_reasoning_effort = "medium"
+model_verbosity = "low"
+review_model = "gpt-6.1-sol"
+model_auto_compact_token_limit = 200000
+approval_policy = "on-request"
+approvals_reviewer = "user"
+sandbox_mode = "danger-full-access"
+
+[features]
+memories = false
+hooks = true
+goals = true
+
+[memories]
+generate_memories = false
+use_memories = false
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 2
+default_subagent_model = "gpt-6-luna"
+default_subagent_reasoning_effort = "low"
+
+[agents.explorer]
+description = "Read-only search across a codebase or docs when only the conclusion matters."
+config_file = "agents/explorer.toml"
+
+[agents.reviewer]
+description = "Fresh-context review of a plan or diff for correctness, missed requirements, security and data risk."
+config_file = "agents/reviewer.toml"
