@@ -1,0 +1,102 @@
+#!/usr/bin/python3
+"""Launch Firecrawl CLI or MCP against Rack01 using a private rack credential."""
+
+import getpass
+import json
+import os
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+import urllib.error
+import urllib.request
+
+
+API_URL = "https://firecrawl.rack01.lab.haydenkoch.com"
+CONFIG_DIR = Path.home() / ".config/firecrawl-rack"
+CREDENTIALS = CONFIG_DIR / "credentials.json"
+MCP_ENTRY = Path.home() / ".local/share/firecrawl-rack/node_modules/firecrawl-mcp/dist/index.js"
+NODE_ROOT = Path.home() / ".local/share/mise/installs/node/24.18.1"
+NODE = NODE_ROOT / "bin/node"
+CLI_ENTRY = NODE_ROOT / "lib/node_modules/firecrawl-cli/dist/index.js"
+CLI_COMMANDS = {"scrape", "search", "map", "crawl", "version", "help", "--help", "--version", "-h", "-V"}
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, request, response, code, message, headers, url):
+        return None
+
+
+def fail(message):
+    print(message, file=sys.stderr)
+    raise SystemExit(1)
+
+
+def login():
+    if not sys.stdin.isatty():
+        fail("Run firecrawl-rack login in an interactive terminal so the key stays hidden.")
+    key = getpass.getpass("Rack01 Firecrawl bearer key: ").strip()
+    if not key or any(char.isspace() for char in key):
+        fail("Enter a nonempty bearer key without whitespace.")
+    request = urllib.request.Request(API_URL, headers={"Authorization": f"Bearer {key}"})
+    try:
+        with urllib.request.build_opener(NoRedirect).open(request, timeout=10) as response:
+            if response.status != 200:
+                fail("Rack01 did not return a healthy response. Credentials were not saved.")
+    except (urllib.error.URLError, TimeoutError):
+        fail("Rack01 authentication or connection failed. Credentials were not saved.")
+    CONFIG_DIR.mkdir(parents=True, exist_ok=True, mode=0o700)
+    CONFIG_DIR.chmod(0o700)
+    backup = CONFIG_DIR / "credentials.previous.json"
+    if CREDENTIALS.exists() and not backup.exists():
+        shutil.copy2(CREDENTIALS, backup)
+        backup.chmod(0o600)
+    with tempfile.NamedTemporaryFile(mode="w", dir=CONFIG_DIR, delete=False) as output:
+        json.dump({"apiKey": key, "apiUrl": API_URL}, output)
+        temp_path = Path(output.name)
+    temp_path.chmod(0o600)
+    temp_path.replace(CREDENTIALS)
+    print(f"Saved Rack01 credentials privately. Endpoint: {API_URL}")
+
+
+def main():
+    mode = sys.argv[1] if len(sys.argv) > 1 else "mcp"
+    if mode == "login":
+        login()
+        return
+    if mode not in {"mcp", "cli", "status"}:
+        fail("Usage: firecrawl-rack [login | mcp | cli <arguments> | status]")
+    try:
+        credentials = json.loads(CREDENTIALS.read_text())
+    except (OSError, ValueError):
+        fail("Rack01 credentials are missing. Run firecrawl-rack login in your terminal.")
+    if not isinstance(credentials, dict) or credentials.get("apiUrl") != API_URL or not isinstance(credentials.get("apiKey"), str) or not credentials["apiKey"]:
+        fail("Rack01 is not enrolled. Run firecrawl-rack login in your terminal.")
+    if mode == "status":
+        print(f"Endpoint: {API_URL}\nBearer key: configured")
+        return
+    environment = dict(os.environ)
+    for name in ("CLOUD_SERVICE", "SSE_LOCAL", "HTTP_STREAMABLE_SERVER", "FIRECRAWL_OAUTH_TOKEN"):
+        environment.pop(name, None)
+    environment.update(FIRECRAWL_API_URL=API_URL, FIRECRAWL_API_KEY=credentials["apiKey"],
+                       FIRECRAWL_NO_SEARCH_FEEDBACK="1", FIRECRAWL_NO_ENDPOINT_FEEDBACK="1")
+    if not NODE.is_file() or not os.access(NODE, os.X_OK):
+        fail("The pinned Node 24.18.1 runtime is missing. Install it with mise install node@24.18.1.")
+    if mode == "mcp":
+        if not MCP_ENTRY.is_file():
+            fail("The pinned firecrawl-mcp package is missing from ~/.local/share/firecrawl-rack.")
+        entry, arguments = str(MCP_ENTRY), []
+    else:
+        arguments = sys.argv[2:]
+        if not arguments or arguments[0] not in CLI_COMMANDS:
+            fail("Rack CLI supports scrape, search, map, crawl, version and help. Use firecrawl-rack login to enroll.")
+        if any(arg in {"--api-url", "--api-key", "-k"} or arg.startswith(("--api-url=", "--api-key=")) for arg in arguments):
+            fail("The Rack CLI uses its enrolled endpoint and key.")
+        if not CLI_ENTRY.is_file():
+            fail("The Firecrawl CLI is missing from the pinned Node 24.18.1 installation.")
+        entry = str(CLI_ENTRY)
+    os.execve(str(NODE), [str(NODE), entry, *arguments], environment)
+
+
+if __name__ == "__main__":
+    main()
