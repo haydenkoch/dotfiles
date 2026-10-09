@@ -385,3 +385,20 @@ to D-004 were revised in place and D-011 onward were added.
   sign-in session.
 - Rejected: per-repo workarounds such as overriding `document.hidden` in a
   local harness.
+
+## D-021 Local browser tabs belong to the task that created them
+
+- Status: accepted, 2026-10-09.
+- Decision: local clients use the shared Playwright MCP launcher with Chrome's
+  existing `Default` profile. Agents reuse task tabs, close the tabs they
+  created before disconnecting, and preserve tabs supplied by the user. Keep
+  the native attached-browser lifetime without an automatic idle detach. The
+  launcher resolves the package with a transient npm process, then runs Node
+  directly. UI evidence remains a Playwright Chromium run under D-020.
+- Why: extension disconnect leaves tabs open, and a new connection no longer
+  tracks them. An idle detach can therefore create abandoned tabs when work
+  resumes. Closing owned tabs frees their resources without killing shared
+  Chrome; replacing npm avoids an extra resident process per client.
+- Scope: Mac only. Rack browser setup remains deferred; the Mac profile,
+  cookies and vault access are not shared with the rack. Tab cleanup is an
+  agent rule, not a guarantee of automatic cleanup after a crash.

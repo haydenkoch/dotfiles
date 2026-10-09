@@ -120,6 +120,12 @@ Hooks and permission rules enforce these. The text records why.
   processes.
 - Local servers go through Portless on loopback. Reuse a healthy server, never
   start a second one on another port, and stop processes you started at handoff.
+- Browser work: reuse a task tab instead of opening one for each action. Close
+  tabs you created when they are no longer needed and before handoff, including
+  after failures. Preserve tabs the user supplied or moved into the session.
+  Close task tabs before releasing the automation connection; disconnecting
+  alone leaves tabs open. Never kill shared Chrome or clear its profile to
+  reclaim memory.
 - Remote editing uses Zed (`zed://ssh/...`), not VS Code.
 - For version-specific library questions, use the btca skill before guessing.
 
