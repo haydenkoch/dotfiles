@@ -37,6 +37,11 @@ record.
   agent is switched off with
   `launchctl disable gui/$(id -u)/com.logitech.LogiRightSight.Agent`, so a
   reinstall stays off.
+- `com.gisdatahub.rebuild-bundle` was removed on 2026-10-08. It had failed
+  daily since August: it ran `~/dev/vendor/arcgis-enterprise-server`, which
+  is now the public toolkit without the private `.sops.yaml`, and SSH to
+  10.0.20.25 timed out. Reinstall it from `operations/` in
+  `work-ifs/gisdatahub-config` once a checkout combines the two repos.
 
 Kept on purpose:
 
@@ -45,7 +50,6 @@ Kept on purpose:
 | `ai.hermes.gateway` | live Hermes gateway on 127.0.0.1:8642, connected to Discord |
 | `com.hayden.rack01-knowledgebasket-tunnel` | Knowledge Basket tunnel (port 13773) |
 | `sh.portless.proxy` (root) | local HTTPS proxy for `*.local` dev hosts |
-| `com.gisdatahub.rebuild-bundle` | fails daily: it runs `~/dev/vendor/arcgis-enterprise-server`, now the public toolkit without the private `.sops.yaml`, and SSH to 10.0.20.25 times out; fix pending |
 | Logi Options+ and G HUB | both apps kept |
 
 ## Remote access
