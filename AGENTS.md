@@ -16,6 +16,10 @@ Do not copy dotfiles into other repository directories. Do not generate a
 second Brewfile. The compatibility paths `~/.Brewfile` and
 `~/.config/Brewfile` are symlinks to `packages/Brewfile`.
 
+Reference docs: `docs/toolchain.md` (who installs what, and how to update),
+`docs/home-layout.md`, `docs/storage-map.md`, `docs/apps-and-services.md`.
+Decisions are recorded in `docs/decisions/README.md`.
+
 ## Operating model
 
 1. Start with `just status`, then run only the focused check it identifies.
@@ -70,6 +74,21 @@ profiles, keychains, or application databases.
 - Age alone is not sufficient evidence that a file or app is safe to remove.
 - Never target active projects, dotfiles, documents, photos, cloud-sync roots,
   browser profiles, password managers, or backups automatically.
+
+## Do not
+
+- Run bare `mise prune`, or `mise upgrade` without `--no-prune`.
+- Run `docker system prune -a`, `docker image prune -a`, or any prune with `--volumes`.
+- Trash a folder without listing what it contains first.
+- Use `--zap` on codex-app, t3-code, kitty@nightly, termius or google-chrome.
+- Run `brew uninstall --cask wireshark-app`; it removes the helper tshark needs.
+- Run `sfltool resetbtm`.
+- Run `prlctl` or `qlmanage` from agent shells.
+- Run `docker compose up -d` or `down -v` in `~/hermes`; it defines the kept
+  open-webui-data and hindsight-data volumes.
+- Run a full `chezmoi apply`; apply named paths.
+- Stop the Hermes gateway, the timesheets context-lab stack, the Knowledge
+  Basket tunnel or OrbStack during cleanup.
 
 ## Git
 

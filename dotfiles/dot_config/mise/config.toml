@@ -8,3 +8,7 @@ uv = "latest"
 go = "latest"
 dotnet = { version = "10.0.5", runtime = "aspnetcore" }
 "npm:@earendil-works/pi-coding-agent" = "latest"
+
+[settings]
+# The root Portless proxy runs node from a mise install path; never prune on upgrade.
+upgrade.auto_prune = false

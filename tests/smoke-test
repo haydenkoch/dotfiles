@@ -27,7 +27,6 @@ zsh -n "${source_dir}/dot_zshenv"
 zsh -n "${source_dir}/dot_config/zsh/dot_zshrc"
 zsh -n "${source_dir}/dot_config/zsh/keybindings.zsh"
 zsh -n "${source_dir}/dot_config/zsh/create_local.zsh"
-jq empty "${source_dir}/dot_config/private_karabiner/create_private_karabiner.json"
 if command -v ghostty >/dev/null 2>&1; then
   ghostty +validate-config --config-file="${source_dir}/dot_config/ghostty/config"
 fi
