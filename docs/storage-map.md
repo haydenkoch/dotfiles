@@ -28,7 +28,7 @@ With the drive unplugged, these links dangle and the apps that use them fail.
 | `agent-history` | old Codex, Claude, pi and T3 session data |
 | `app-data` | data from removed apps, such as the Little Navmap logbook |
 | `littlesnitch-2026-10-08` | Little Snitch rules and preferences |
-| `launchd-backups` | replaced launchd plists |
+| `launchd-backups` | replaced launchd plists; created when `~/cleanup-final-sudo-2026-10-08.sh` runs |
 | `home-loose-2026-10-08` | small folders that were loose in `~` |
 | `*-saves-*`, `screenpipe-*`, `rack01-*` | game saves and data from retired tools |
 

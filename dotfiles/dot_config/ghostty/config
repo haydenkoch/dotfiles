@@ -1,5 +1,5 @@
 # ~/.config/ghostty/config
-# Ghostty — tmux + Aerospace, Dracula, Fira Code
+# Ghostty — tmux, Dracula, Fira Code
 
 # ── Font ──────────────────────────────────────────────
 font-family = FiraCode Nerd Font

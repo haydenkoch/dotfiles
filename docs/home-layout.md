@@ -47,7 +47,8 @@ it fails while the drive is unplugged.
 
 ## Protected
 
-Never target these automatically: cloud-sync roots (iCloud Drive and anything
-under `~/Library/CloudStorage`),
+Never target these automatically: cloud-sync roots (iCloud Drive, anything
+under `~/Library/CloudStorage`, and Mountain Duck mounts in any
+`Volumes.noindex` folder under `~/Library`),
 browser profiles, keychains, Mail, Photos, Messages, 1Password, and anything in
 `config/protected-paths.txt`.

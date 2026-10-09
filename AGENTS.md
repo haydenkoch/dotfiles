@@ -80,10 +80,10 @@ profiles, keychains, or application databases.
 - Run bare `mise prune`, or `mise upgrade` without `--no-prune`.
 - Run `docker system prune -a`, `docker image prune -a`, or any prune with `--volumes`.
 - Trash a folder without listing what it contains first.
-- Use `--zap` on codex-app, t3-code, kitty@nightly, termius or google-chrome.
+- Use `--zap` on codex-app, t3-code, termius or google-chrome.
 - Run `brew uninstall --cask wireshark-app`; it removes the helper tshark needs.
 - Run `sfltool resetbtm`.
-- Run `prlctl` or `qlmanage` from agent shells.
+- Run `qlmanage` from agent shells.
 - Run `docker compose up -d` or `down -v` in `~/hermes`; it defines the kept
   open-webui-data and hindsight-data volumes.
 - Run a full `chezmoi apply`; apply named paths.

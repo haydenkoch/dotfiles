@@ -45,9 +45,6 @@ A hand-built zsh config that's faster than bare zsh with no plugins. No oh-my-zs
 ### Editor — [Neovim](https://neovim.io) (LazyVim)
 - `init.lua` bootstrap — plugins install automatically on first launch
 
-### Window Manager — [AeroSpace](https://github.com/nikitabobko/AeroSpace)
-- Tiling window manager for macOS
-
 ### Multiplexer — [tmux](https://github.com/tmux/tmux)
 - Catppuccin theme
 - TPM plugin manager — plugins install with `prefix + I`
@@ -113,13 +110,11 @@ That's it. Full environment in 4 steps.
 │   │
 │   ├── ghostty/config               ← terminal config
 │   ├── nvim/init.lua                ← neovim (LazyVim)
-│   ├── aerospace/aerospace.toml     ← window manager
 │   ├── tmux/tmux.conf               ← multiplexer
 │   ├── git/config                   ← git config
 │   ├── git/ignore                   ← global gitignore
 │   ├── bat/config                   ← bat theme
 │   ├── btop/btop.conf               ← system monitor
-│   ├── karabiner/karabiner.json     ← keyboard
 │   ├── mise/config.toml             ← tool versions
 │   ├── gh/config.yml                ← GitHub CLI
 │   └── Brewfile                     ← package manifest
@@ -188,14 +183,14 @@ chezmoi re-add ~/.config/zsh/.zshrc
 
 # or edit through chezmoi
 chezmoi edit ~/.config/zsh/.zshrc
-chezmoi apply
+chezmoi apply ~/.config/zsh/.zshrc
 
 # check what's changed
 chezmoi diff
 
-# push updates
-cd ~/.local/share/chezmoi
-git add -A && git commit -m "description" && git push
+# commit updates; push only when you mean to
+cd ~/dev/mac-ops
+git add <paths> && git commit -m "type(scope): summary"
 ```
 
 ### Machine-Local Overrides

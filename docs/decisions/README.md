@@ -12,3 +12,4 @@ one superseded.
 | [0004](0004-trash-first-removal.md) | Removals go to the Trash, and the Trash is archived before emptying | accepted | 2026-10-08 |
 | [0005](0005-spotlight-skips-code-and-archives.md) | Spotlight skips code and archives on Storage | accepted | 2026-10-08 |
 | [0006](0006-t3-remote-access-tailscale-only.md) | T3 Code remote access is Tailscale only | accepted | 2026-10-08 |
+| [0007](0007-no-home-zsh-startup-files.md) | No `~/.zshrc` or `~/.zprofile`; zsh config lives under `ZDOTDIR` | accepted | 2026-10-08 |

@@ -12,9 +12,9 @@ games go in the Steam library on Storage.
 
 1. List what the app left behind before removing anything.
 2. Use the vendor uninstaller when there is one: Creative Cloud, Setapp, Steam,
-   Little Snitch, Parallels.
+   Logitech.
 3. Otherwise `brew uninstall --cask <name>`. Don't add `--zap` for codex-app,
-   t3-code, kitty@nightly, termius or google-chrome; their zap stanzas remove
+   t3-code, termius or google-chrome; their zap stanzas remove
    data other apps share.
 4. Trash leftovers with Pearcleaner or `/usr/bin/trash`. Keep shared group
    containers such as `G69SCX94XU.duck` (Mountain Duck and Cyberduck).
@@ -33,6 +33,10 @@ record.
   a rendered plist, or chezmoi brings it back.
 - Login Items in System Settings, the launchd override database and Background
   Task Management are separate layers. Never run `sfltool resetbtm`.
+- Logi Options+ updates can reinstall RightSight (webcam auto-framing). Its
+  agent is switched off with
+  `launchctl disable gui/$(id -u)/com.logitech.LogiRightSight.Agent`, so a
+  reinstall stays off.
 
 Kept on purpose:
 
@@ -41,7 +45,7 @@ Kept on purpose:
 | `ai.hermes.gateway` | live Hermes gateway on 127.0.0.1:8642, connected to Discord |
 | `com.hayden.rack01-knowledgebasket-tunnel` | Knowledge Basket tunnel (port 13773) |
 | `sh.portless.proxy` (root) | local HTTPS proxy for `*.local` dev hosts |
-| `com.gisdatahub.rebuild-bundle` | fails daily until `.sops.yaml` gets its recipients; fix pending |
+| `com.gisdatahub.rebuild-bundle` | fails daily: it runs `~/dev/vendor/arcgis-enterprise-server`, now the public toolkit without the private `.sops.yaml`, and SSH to 10.0.20.25 times out; fix pending |
 | Logi Options+ and G HUB | both apps kept |
 
 ## Remote access

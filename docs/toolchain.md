@@ -31,10 +31,11 @@ outside every manager, and break when the interpreter changes.
 
 - Python CLI: `uv tool install <pkg>`.
 
-After any vendor installer runs, check `~/.zshrc` and `~/.zprofile` for lines it
-appended. `ZDOTDIR` is `~/.config/zsh`, so interactive zsh never reads those two
-files, but Claude Code shell snapshots still source `~/.zshrc`. Port anything
-needed into the chezmoi zsh config.
+`~/.zshrc` and `~/.zprofile` should not exist
+([decision 0007](decisions/0007-no-home-zsh-startup-files.md)). After any
+vendor installer runs, check whether it created either file. Port what is
+needed into `dotfiles/dot_zshenv` (exports) or `~/.config/zsh/local.zsh`
+(machine-local aliases and PATH), then trash the file.
 
 ## Update
 
