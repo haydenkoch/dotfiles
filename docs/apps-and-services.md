@@ -50,6 +50,7 @@ Kept on purpose:
 | `ai.hermes.gateway` | live Hermes gateway on 127.0.0.1:8642, connected to Discord |
 | `com.hayden.rack01-knowledgebasket-tunnel` | Knowledge Basket tunnel (port 13773) |
 | `sh.portless.proxy` (root) | local HTTPS proxy for `*.local` dev hosts |
+| `local.portless-ipv6-hosts` (root) | adds `::1` lines for Portless hosts ([decision 0008](decisions/0008-portless-ipv6-hosts-mirror.md)); pending until `~/finish-cleanup-2026-10-09.sh` runs |
 | Logi Options+ and G HUB | both apps kept |
 
 ## Remote access

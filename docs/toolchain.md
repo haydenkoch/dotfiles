@@ -70,6 +70,21 @@ A path under `~/.local/share/mise` means the daemon has been reinstalled from
 the mise copy and the fix needs to run again. After upgrading node or portless,
 update the checksums in that script and run it again with sudo.
 
+`local.portless-ipv6-hosts` (`/Library/LaunchDaemons/local.portless-ipv6-hosts.plist`)
+runs `/bin/sh` on a root-owned copy of `modules/launchd/portless-ipv6/sync.sh`
+in `/Library/Application Support/portless-ipv6` whenever `/etc/hosts` changes,
+and every minute. It adds a `::1` line for each Portless name so `.local`
+lookups skip the 5 s mDNS wait ([decision 0008](decisions/0008-portless-ipv6-hosts-mirror.md)).
+It logs to `/var/log/portless-ipv6.log`. Pending as of 2026-10-09:
+`~/finish-cleanup-2026-10-09.sh` installs it, with the checksums of the
+reviewed files, and has not been run yet. After editing `sync.sh` or the
+plist, update those checksums and run the install step again. To check:
+
+    sudo launchctl print system/local.portless-ipv6-hosts | grep -E 'state =|last exit code'
+    time dscacheutil -q host -a name k3s.local   # well under a second
+
+Removal steps are in the decision record.
+
 ## Docker
 
 OrbStack is the only Docker ([decision 0002](decisions/0002-orbstack-only-docker.md)).
