@@ -29,7 +29,7 @@ With the drive unplugged, these links dangle and the apps that use them fail.
 | `app-data` | data from removed apps, such as the Little Navmap logbook |
 | `littlesnitch-2026-10-08` | Little Snitch rules and preferences |
 | `gisdatahub-job-2026-10-08` | the removed GIS Data Hub rebuild job and its log |
-| `launchd-backups` | replaced launchd plists; created when `~/cleanup-final-sudo-2026-10-08.sh` runs |
+| `launchd-backups` | replaced launchd plists |
 | `home-loose-2026-10-08` | small folders that were loose in `~` |
 | `*-saves-*`, `screenpipe-*`, `rack01-*` | game saves and data from retired tools |
 

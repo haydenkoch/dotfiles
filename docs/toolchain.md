@@ -60,15 +60,15 @@ needed into `dotfiles/dot_zshenv` (exports) or `~/.config/zsh/local.zsh`
 
 Never run an interpreter from `~/.local` or a mise install as root; any process
 running as the user could replace it. The Portless proxy
-(`/Library/LaunchDaemons/sh.portless.proxy.plist`) is meant to run root-owned
-copies in `/Library/Application Support/portless-root`, installed by
-`~/fix-as-root-2026-10-08.sh`. As of 2026-10-08 that script has not run, and
-the daemon still runs node from the mise install. To check:
+(`/Library/LaunchDaemons/sh.portless.proxy.plist`) runs root-owned copies of
+node and portless in `/Library/Application Support/portless-root`, installed
+by `~/fix-as-root-2026-10-08.sh`. To check:
 
     /usr/libexec/PlistBuddy -c 'Print :ProgramArguments:0' /Library/LaunchDaemons/sh.portless.proxy.plist
 
-A path under `~/.local/share/mise` means the fix has not run. After upgrading
-node or portless, update the checksums in that script and run it again with sudo.
+A path under `~/.local/share/mise` means the daemon has been reinstalled from
+the mise copy and the fix needs to run again. After upgrading node or portless,
+update the checksums in that script and run it again with sudo.
 
 ## Docker
 
