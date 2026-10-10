@@ -415,8 +415,9 @@ to D-004 were revised in place and D-011 onward were added.
   making the canonical checkout and durable output hard to find.
 - Backup rule: personal backups use separate private repositories after a
   full-history and worktree secret scan, Actions shutdown and deployment-app
-  access check. IFS and cultural project destinations require their own
-  ownership decision. Production and third-party origins remain untouched.
+  access check. On 2026-10-09 the user selected private backups under haydenkoch
+  for IFS and tribal/language projects too. This authorizes separate backup
+  destinations; production and third-party origins remain untouched.
 - Naming: use <project-name> when unused in the chosen GitHub account,
   otherwise backup-<project-name>. An existing repository is a name collision,
   not permission to reuse its deployment or production destination. Check the
