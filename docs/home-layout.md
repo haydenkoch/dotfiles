@@ -13,6 +13,24 @@ agents keep their data. The volume's own layout is in
 - New projects go straight into `/Volumes/Storage/Projects/<category>`.
   Experiments and reverse-engineering work go in `Projects/experiments`, not
   loose in `~` or `~/Documents`.
+- Use `~/dev/<category>/<kebab-case-name>` as the normal working path.
+  Create the physical project on Storage first and verify that the working
+  path resolves there. Most categories are links; `language` and `templates`
+  are legacy directories with individual project links. Older flat aliases
+  remain compatible.
+  `~/dev/README.md` is the project index.
+- Storage categories are `ai-ml`, `audio-video`, `design-print`, `experiments`,
+  `games-mods`, `gis-mapping`, `hardware-maker`, `language`, `mac-tools`,
+  `self-hosted`, `templates`, `third-party`, `web-apps` and `work-ifs`.
+  Other legacy folders under `~/dev` are not destinations for new projects.
+- New research and non-code deliverables use
+  `~/Documents/Research/<kebab-case-topic>`, linked into
+  `/Volumes/Storage/Documents/Research`. Git and small helper scripts alone
+  do not make a research folder a software project.
+- Register T3 projects with an explicit workspace root. The named Code inbox
+  and Research workspaces provide starting points; app-owned scratch and live
+  agent state stay in place. Global rules guide Codex and Claude in the same
+  locations, but do not change app folder pickers.
 - These stay on the internal disk on purpose:
   - `~/dev/mac-ops`: this repository; it has to work without the external drive.
   - `~/dev/timesheets`: its Docker stack bind-mounts the folder, and the

@@ -402,3 +402,21 @@ to D-004 were revised in place and D-011 onward were added.
 - Scope: Mac only. Rack browser setup remains deferred; the Mac profile,
   cookies and vault access are not shared with the rack. Tab cleanup is an
   agent rule, not a guarantee of automatic cleanup after a crash.
+
+## D-022 Code and research have separate durable workspaces
+
+- Status: accepted, 2026-10-09.
+- Decision: new code uses ~/dev/<category>/<kebab-case-name>, linked into
+  /Volumes/Storage/Projects. Research and non-code outputs use
+  ~/Documents/Research/<kebab-case-topic>, linked into
+  /Volumes/Storage/Documents/Research. T3 projects receive an explicit
+  workspaceRoot. Existing aliases, vaults and live agent state are preserved.
+- Why: code and research accumulated in app scratch folders and Documents,
+  making the canonical checkout and durable output hard to find.
+- Backup rule: personal backups use separate private repositories after a
+  full-history and worktree secret scan, Actions shutdown and deployment-app
+  access check. IFS and cultural project destinations require their own
+  ownership decision. Production and third-party origins remain untouched.
+- Limits: instructions guide placement; they don't override an app's folder
+  picker or relocate existing threads. Git backups exclude ignored files,
+  and LFS/submodules require separate verified coverage.

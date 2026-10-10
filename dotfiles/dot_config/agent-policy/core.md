@@ -111,6 +111,28 @@ Hooks and permission rules enforce these. The text records why.
 - Mac: macOS with zsh and BSD tools; projects live under
   /Volumes/Storage/Projects/<category>, and ~/dev paths are symlinks into it.
   Rack workspaces: Ubuntu.
+- New code projects use ~/dev/<category>/<kebab-case-name>, backed by
+  /Volumes/Storage/Projects/<category>/<kebab-case-name>. Create the physical
+  folder on Storage first, then verify the ~/dev path resolves to it. Some
+  legacy category folders, including language and templates, need individual
+  project symlinks. Use the categories listed in ~/dev/README.md. Reuse an
+  existing project before creating one. Keep old aliases working; don't rename an
+  active checkout or linked worktree just to tidy its name.
+- Research, reports and other non-code deliverables use
+  ~/Documents/Research/<kebab-case-topic>, backed by
+  /Volumes/Storage/Documents/Research. Classify by the main deliverable, not
+  whether the folder contains Git or a helper script. Existing vaults stay put.
+- For T3, register an explicit workspaceRoot at the chosen project path.
+  Start implementation threads in that project, not the automatic scratch
+  project. Scratch and agent history are app-owned; place durable deliverables
+  in the chosen code or research folder without moving live app state.
+- Keep each authored project's README current when its purpose, setup,
+  location or backup/restore requirements change. Preserve upstream READMEs.
+- Backup uploads require the user's go-ahead. Use a separate private backup
+  repository with Actions disabled and deployment-app access checked before
+  pushing. Keep production and third-party remotes untouched. Scan the exact
+  history and worktree snapshots for secrets; never upload credentials or
+  describe a Git-only copy as a complete backup of ignored assets.
 - mise pins runtimes and runs tasks. The lockfile and `packageManager` pick the
   JavaScript package manager. Python uses uv and ruff.
 - Dotfiles: the chezmoi source is /Users/hayden/dev/mac-ops/dotfiles. Edit the

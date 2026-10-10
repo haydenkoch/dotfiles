@@ -19,6 +19,14 @@ current Codex month).
 
 ## Consequences
 
+New code uses `~/dev/<category>/<kebab-case-name>` after checking that it resolves
+to Storage. Legacy category directories need individual project links. Research
+uses `~/Documents/Research`; classify it by the main deliverable and preserve
+existing vaults and working aliases. Global decision D-022 in
+`dotfiles/dot_config/agent-policy/decisions.md` records this routing and the
+private backup requirements. T3 projects receive explicit workspace roots;
+these rules do not change app folder pickers or move live app state.
+
 With the drive unplugged, the links dangle and apps that follow them fail.
-`docs/storage-map.md` has the eject checklist. There are no backups of Storage
-yet; that is a known gap.
+`docs/storage-map.md` has the eject checklist. Git snapshots on the same Storage
+drive do not protect against loss of that drive or cover ignored assets.
