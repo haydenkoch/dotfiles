@@ -417,6 +417,10 @@ to D-004 were revised in place and D-011 onward were added.
   full-history and worktree secret scan, Actions shutdown and deployment-app
   access check. IFS and cultural project destinations require their own
   ownership decision. Production and third-party origins remain untouched.
+- Naming: use <project-name> when unused in the chosen GitHub account,
+  otherwise backup-<project-name>. An existing repository is a name collision,
+  not permission to reuse its deployment or production destination. Check the
+  fallback name before creating it and preserve all existing remotes.
 - Limits: instructions guide placement; they don't override an app's folder
   picker or relocate existing threads. Git backups exclude ignored files,
   and LFS/submodules require separate verified coverage.
