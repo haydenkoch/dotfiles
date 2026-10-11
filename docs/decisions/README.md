@@ -14,3 +14,5 @@ one superseded.
 | [0006](0006-t3-remote-access-tailscale-only.md) | T3 Code remote access is Tailscale only | accepted | 2026-10-08 |
 | [0007](0007-no-home-zsh-startup-files.md) | No `~/.zshrc` or `~/.zprofile`; zsh config lives under `ZDOTDIR` | accepted | 2026-10-08 |
 | [0008](0008-portless-ipv6-hosts-mirror.md) | A root daemon mirrors Portless hosts entries as `::1` so `.local` names resolve at once | accepted | 2026-10-09 |
+| [0009](0009-project-secrets.md) | Project credentials use scoped 1Password references and `op run` | accepted | 2026-10-10 |
+| [0010](0010-project-destinations.md) | Code uses private working repositories; non-code uses personal Drive | accepted | 2026-10-10 |

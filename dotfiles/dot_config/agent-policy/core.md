@@ -122,17 +122,36 @@ Hooks and permission rules enforce these. The text records why.
   ~/Documents/Research/<kebab-case-topic>, backed by
   /Volumes/Storage/Documents/Research. Classify by the main deliverable, not
   whether the folder contains Git or a helper script. Existing vaults stay put.
+  Personal Google Drive is their cloud destination: private folders under
+  30_Projects/Research, 30_Projects/Books or 30_Projects/Reports. Don't create a
+  GitHub repository for a non-code deliverable unless the user asks for one.
 - For T3, register an explicit workspaceRoot at the chosen project path.
   Start implementation threads in that project, not the automatic scratch
   project. Scratch and agent history are app-owned; place durable deliverables
   in the chosen code or research folder without moving live app state.
 - Keep each authored project's README current when its purpose, setup,
   location or backup/restore requirements change. Preserve upstream READMEs.
-- Backup uploads require the user's go-ahead. Use a separate private backup
-  repository with Actions disabled and deployment-app access checked before
-  pushing. Keep production and third-party remotes untouched. Scan the exact
-  history and worktree snapshots for secrets; never upload credentials or
-  describe a Git-only copy as a complete backup of ignored assets.
+- GitHub projects are normal working repositories with a project README and
+  clear setup, features and status. Reuse an existing owned private repository
+  and put new work on a short-lived type/slug branch. For a new private project,
+  main holds the current app. Keep public originals and third-party remotes
+  unchanged; use an owned private copy when one is needed. Name new repositories
+  for the project, not for a backup date. Preserve unmerged work and recovery
+  history before consolidating branches or removing checkouts.
+- Cloud uploads and pushes require the user's go-ahead. Before pushing, scan
+  the exact history and snapshots and verify Actions, deployment-app access and
+  branch triggers cannot publish the proposed work. New private repositories
+  have Actions disabled before the first push. Never upload plaintext
+  credentials or describe a Git-only copy as a complete backup of ignored assets.
+  Keep protected recovery files encrypted with age and verify uploaded bytes
+  and authenticated restore coverage.
+- Project secret values live in scoped 1Password vaults. Commit placeholders in
+  .env.example and, when useful, op:// references in secrets.refs. Mac Ops'
+  scripts/project-secrets is a human-run task: agents propose an explicit command,
+  and the user confirms and runs it through op run. Never copy secret values into
+  Git or ask for them in chat. SOPS with age is optional when encrypted
+  configuration must be versioned; the archive
+  recovery identity stays separate from its ciphertext.
 - mise pins runtimes and runs tasks. The lockfile and `packageManager` pick the
   JavaScript package manager. Python uses uv and ruff.
 - Dotfiles: the chezmoi source is /Users/hayden/dev/mac-ops/dotfiles. Edit the

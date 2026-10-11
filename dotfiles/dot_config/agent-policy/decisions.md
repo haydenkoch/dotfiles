@@ -405,7 +405,8 @@ to D-004 were revised in place and D-011 onward were added.
 
 ## D-022 Code and research have separate durable workspaces
 
-- Status: accepted, 2026-10-09.
+- Status: accepted, 2026-10-09; cloud and repository rules superseded by D-023
+  on 2026-10-10.
 - Decision: new code uses ~/dev/<category>/<kebab-case-name>, linked into
   /Volumes/Storage/Projects. Research and non-code outputs use
   ~/Documents/Research/<kebab-case-topic>, linked into
@@ -413,15 +414,35 @@ to D-004 were revised in place and D-011 onward were added.
   workspaceRoot. Existing aliases, vaults and live agent state are preserved.
 - Why: code and research accumulated in app scratch folders and Documents,
   making the canonical checkout and durable output hard to find.
-- Backup rule: personal backups use separate private repositories after a
-  full-history and worktree secret scan, Actions shutdown and deployment-app
-  access check. On 2026-10-09 the user selected private backups under haydenkoch
-  for IFS and tribal/language projects too. This authorizes separate backup
-  destinations; production and third-party origins remain untouched.
-- Naming: use <project-name> when unused in the chosen GitHub account,
-  otherwise backup-<project-name>. An existing repository is a name collision,
-  not permission to reuse its deployment or production destination. Check the
-  fallback name before creating it and preserve all existing remotes.
+- Cloud and repository rules: superseded by D-023. Workspace placement remains
+  accepted. The earlier separate-backup repository and backup-name defaults no
+  longer describe how the user wants to work on these projects.
 - Limits: instructions guide placement; they don't override an app's folder
   picker or relocate existing threads. Git backups exclude ignored files,
   and LFS/submodules require separate verified coverage.
+
+## D-023 Working code on private GitHub, non-code on personal Drive
+
+- Status: accepted, 2026-10-10.
+- Decision: code projects use normal private working repositories under
+  haydenkoch. Reuse an owned private repository and add new work on a type/slug
+  branch. A new project's main branch contains its current app and a normal
+  project README. Keep public originals and third-party remotes unchanged.
+  Preserve unmerged branches, worktrees, ignored assets and Git administrative
+  state in verified recovery before any consolidation or removal.
+- Non-code destination: personal Google Drive account, private
+  folders under 30_Projects/Research, Books or Reports. Existing GitHub copies
+  remain intact; new research, book and report deliverables use Drive by default.
+  Local physical folders and compatibility aliases follow D-022.
+- Publication gate: user authorization, exact snapshot/history secret scans,
+  private ownership checks and deployment-trigger checks remain required. Disable
+  Actions before a new private repository's first push. Verify remote bytes and
+  preserve production refs. Plaintext readable packages exclude protected files;
+  complete recovery packages use age and authenticated restore checks.
+- Secrets: scoped 1Password references and the Mac Ops project-secrets runner
+  implement D-018. Archive recovery keys remain separate in 1Password. SOPS is
+  optional for versioned encrypted configuration, not a new required service.
+- Why: backup-oriented repositories and branch names hid the current app. The
+  user asked for usable private projects and explicitly chose personal Drive for
+  non-code projects. This replaces only D-022's cloud and repository defaults;
+  it does not authorize future uploads without the user's go-ahead.

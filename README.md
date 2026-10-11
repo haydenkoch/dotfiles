@@ -34,6 +34,11 @@ flowchart LR
 
 Review scoped diffs and protected targets before changes. Dotfile application requires `chezmoi diff` and named paths; package installation, security settings, deletion, and external writes have their own gates. The existing operational guide is retained below.
 
+For project credentials, use the reference-only 1Password workflow in
+[docs/project-secrets.md](docs/project-secrets.md) with
+[`scripts/project-secrets`](scripts/project-secrets). It injects references for
+one explicit command and does not read `.env` files.
+
 ## Location and recovery
 
 The checkout is `/Users/hayden/dev/mac-ops`. Keep unmanaged destination backups, machine/service data, credentials, and recovery artifacts separately from desired-state source. Restore the chezmoi source to its documented path and review differences before any apply. Never replace browser profiles, keychains, or live application databases with repository content.
