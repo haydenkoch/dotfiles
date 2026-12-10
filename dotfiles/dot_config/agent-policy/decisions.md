@@ -277,6 +277,9 @@ to D-004 were revised in place and D-011 onward were added.
   truncated. `skillOverrides` is in the 2.1.293 settings schema.
 - Rejected: raising the listing budget; deleting skill packs; one global
   disable of all skills.
+- Amended 2026-12-09: AWS is no longer used, so the 23 AWS skills, their
+  overrides, the Codex disable file and Gemini's `aws-mcp` are deleted
+  (backup in ~/.claude/backups/aws-skills-2026-12-09).
 
 ## D-015 Worktrees for parallel writers only
 
