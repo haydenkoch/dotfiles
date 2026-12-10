@@ -302,6 +302,9 @@ to D-004 were revised in place and D-011 onward were added.
 - Consequences: nine existing Codex worktrees hold commits that are on no remote
   and three are dirty. They stay untouched until the user reviews them.
 
+- Amended 2026-12-10: Hayden allowed `git worktree remove --force`; the guard no
+  longer blocks it. Force-remove only after the changes are saved elsewhere.
+
 ## D-016 Conventional commits, squash merges, layered checks
 
 - Status: accepted, 2026-10-08.

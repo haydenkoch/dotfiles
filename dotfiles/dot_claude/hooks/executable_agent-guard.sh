@@ -22,9 +22,6 @@ fi
 if has "\bgit${gitopts}[[:space:]]+worktree[[:space:]]+(remove|prune)\b"; then
   deny 'Run worktree removal as plain `git worktree remove ...` so the user is asked first.'
 fi
-if has '\bgit[[:space:]]+worktree[[:space:]]+remove\b.*([[:space:]]-f\b|--force)'; then
-  deny 'Do not force-remove a worktree. Check its status and unpushed commits, then ask the user.'
-fi
 # Commit flags: drop message values, then drop quote characters, one command per
 # line. A message mentioning -n passes; a quoted "--no-verify" is still caught.
 segments=$(printf '%s' "$command" | tr ';|&' '\n\n\n' |

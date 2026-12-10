@@ -24,6 +24,8 @@ git commit -am "feat: x"
 git -C /repo commit -m "chore: y"
 git worktree add ../r-worktrees/x -b feat/x main
 git worktree remove ../r-worktrees/x
+git worktree remove --force ../r-worktrees/x
+git worktree remove -f ../r-worktrees/x
 git log -n 5
 git commit -m "docs: mention -n flag"
 git commit -m 'skip --no-verify text'
@@ -51,8 +53,6 @@ git add . && git commit -n -m "x"
 git commit "--no-verify" -m test
 git commit '-n' -m test
 git -c core.hooksPath=/dev/null commit -m test
-git worktree remove --force ../x
-git worktree remove -f ../x
 git -C /r worktree remove ../x
 bash -c "git push"
 zsh -lc "rm -rf build"
