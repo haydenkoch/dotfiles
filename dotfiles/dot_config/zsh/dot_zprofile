@@ -1,0 +1,5 @@
+# ~/.zprofile
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# OrbStack adds its CLI and socket integration when installed.
+source "${HOME}/.orbstack/shell/init.zsh" 2>/dev/null || :

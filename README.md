@@ -1,247 +1,162 @@
-# 🏠 dotfiles
+# 🛠️ Mac Ops
 
-> Fast, minimal, framework-free macOS development environment.
->
-> **42ms** first prompt · **0.03s** shell startup · zero frameworks · one command bootstrap
+The desired-state control repository for Hayden's Macs: configuration, packages, machine expectations, read-only diagnostics, and reviewed maintenance procedures.
 
-<br>
+## Status and implemented features
 
-## ✨ What's Inside
+The repository includes a chezmoi source, one canonical Brewfile, machine declarations, audit/doctor scripts, storage inventory and cleanup-plan tools, protected paths, and recovery runbooks. Reports describe observed state; they are not desired-state configuration or authorization to delete anything.
 
-### Zsh — Custom prompt, no frameworks
+## Setup and usage
 
-A hand-built zsh config that's faster than bare zsh with no plugins. No oh-my-zsh, no starship, no powerlevel10k — just ~250 lines of optimized zsh.
+Use the existing `just`, chezmoi, Homebrew, and mise setup described in [docs/toolchain.md](docs/toolchain.md). Start with the supported read-only overview:
 
-**Prompt features:**
-- 🔀 Async git status via [gitstatus](https://github.com/romkatv/gitstatus) — branch, staged, modified, untracked, ahead/behind, conflicts
-- 🎯 Project detection — Nerd Font icons for 40+ project types (Svelte, Next.js, Rust, Go, Python, Docker, Terraform...)
-- ⏱️ Command timer — shows elapsed time for commands over 3 seconds
-- 📁 Context-aware directory icons — home, temp workspace, or folder
-- 🐍 Python venv indicator
-- 🔒 SSH awareness
-- 📋 Background jobs counter
-- ❌ Exit code display
+```sh
+just status
+just plan
+```
 
-**Shell features:**
-- 🔤 Fuzzy command-not-found — swap detection (`gti` → `git`), fzf fuzzy fallback, install hints
-- ⌨️ Ctrl+F fix — re-runs last mistyped command with correction
-- 🗂️ `tmp` workspace system — throwaway directories with fzf picker, auto-cleaned on reboot
-- 🍺 Auto Brewfile sync — `brew install` automatically updates the Brewfile
-- 📌 Directory bookmarks — `~code`, `~dots`, `~dl`, `~tmp`
-- 🔢 Directory stack — `d` to view, `1`-`9` to jump
-- 🛡️ Safety — `NO_CLOBBER`, `NO_RM_STAR_SILENT`
+Choose only the focused check identified by that overview. `just apply` is a separate mutation workflow, and cleanup plans never apply themselves. Read [AGENTS.md](AGENTS.md) before host, package, or service operations.
 
-**Performance tricks:**
-- `zsh-defer` — plugins load after first prompt renders
-- Cached bundle — `mise`, `zoxide`, `atuin`, `fzf`, `bun` inits compiled into one file
-- Auto-regen — bundle rebuilds weekly in the background
-- Named colors only in prompt — avoids hex brace parsing overhead
-- `chpwd` hooks — project detection and git checks only run on directory change
+## Architecture
 
-### Terminal — [Ghostty](https://ghostty.org)
-- FiraCode Nerd Font
-- Dracula color scheme
+```mermaid
+flowchart LR
+    Desired[Dotfiles Brewfile machine declarations] --> Plan[Compare and plan]
+    Observed[Mac diagnostics and inventory] --> Plan
+    Plan --> Review[Human review and operation-specific approval]
+    Review --> Apply[Named reversible reconciliation]
+    Apply --> Validate[Focused validation]
+```
 
-### Editor — [Neovim](https://neovim.io) (LazyVim)
-- `init.lua` bootstrap — plugins install automatically on first launch
+[dotfiles](dotfiles/) is the sole chezmoi source; [packages](packages/) owns the Brewfile; [machines](machines/) host expectations; [runbooks](runbooks/) reusable procedures. [Decisions](docs/decisions/README.md) explain persistent policy choices.
 
-### Window Manager — [AeroSpace](https://github.com/nikitabobko/AeroSpace)
-- Tiling window manager for macOS
+## Development and validation
 
-### Multiplexer — [tmux](https://github.com/tmux/tmux)
-- Catppuccin theme
-- TPM plugin manager — plugins install with `prefix + I`
+Review scoped diffs and protected targets before changes. Dotfile application requires `chezmoi diff` and named paths; package installation, security settings, deletion, and external writes have their own gates. The existing operational guide is retained below.
 
-### Tools
-| Command | Tool | Replaces |
-|---------|------|----------|
-| `ls` | [eza](https://github.com/eza-community/eza) | `ls` |
-| `cat` | [bat](https://github.com/sharkdp/bat) | `cat` |
-| `du` | [dust](https://github.com/bootandy/dust) | `du` |
-| `ps` | [procs](https://github.com/dalance/procs) | `ps` |
-| `vim` | [neovim](https://neovim.io) | `vim` |
-| `cd` | [zoxide](https://github.com/ajeetdsouza/zoxide) | `cd` (via `z`) |
-| `lg` | [lazygit](https://github.com/jesseduffield/lazygit) | git TUI |
-| `ld` | [lazydocker](https://github.com/jesseduffield/lazydocker) | docker TUI |
-| `zi` | zoxide interactive | fuzzy directory jump |
+For project credentials, use the reference-only 1Password workflow in
+[docs/project-secrets.md](docs/project-secrets.md) with
+[`scripts/project-secrets`](scripts/project-secrets). It injects references for
+one explicit command and does not read `.env` files.
 
-<br>
+## Location and recovery
 
-## 🚀 Bootstrap a New Machine
+The checkout is `/Users/hayden/dev/mac-ops`. Keep unmanaged destination backups, machine/service data, credentials, and recovery artifacts separately from desired-state source. Restore the chezmoi source to its documented path and review differences before any apply. Never replace browser profiles, keychains, or live application databases with repository content.
+
+## Earlier project documentation
+
+# Mac Ops
+
+One Git repository for configuring, auditing, debugging, and safely maintaining
+Hayden's Macs through Codex.
+
+## What lives here
+
+- `dotfiles/` — chezmoi-managed user configuration
+- `packages/Brewfile` — applications, command-line tools, and fonts
+- `machines/MBP.yaml` — machine-specific expectations
+- `scripts/` — bootstrap, apply, diagnostics, and read-only cleanup scans
+- `runbooks/` — repeatable troubleshooting and recovery procedures
+
+## Daily commands
 
 ```bash
-# 1. Install Homebrew
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-eval "$(/opt/homebrew/bin/brew shellenv)"
-
-# 2. Install chezmoi and pull dotfiles
-brew install chezmoi
-chezmoi init --apply haydenkoch
-
-# 3. Install all packages
-brew bundle --file=~/.config/Brewfile
-
-# 4. Generate zsh cache
-exec zsh
-regen && reload
+just status             # short Mac/repository overview; start here
+just check packages     # explain package differences
+just check dotfiles     # explain managed-file differences
+just check security     # compare safe security checks with machines/MBP.yaml
+just check storage      # show the latest system-wide storage snapshot
+just check              # validate the repository itself
+just plan               # show package and dotfile changes; applies nothing
 ```
 
-That's it. Full environment in 4 steps.
+Longer investigations remain available as `just audit`, `just doctor`,
+`just stale-apps`, `just dev-cleanup`, and `just cleanup-plan`.
 
-<br>
-
-## 📁 Structure
-
-```
-~/
-├── .zshenv                          ← ZDOTDIR pointer + XDG env vars
-├── .hushlogin                       ← silence macOS login banner
-│
-├── .config/
-│   ├── zsh/
-│   │   ├── .zshrc                   ← main shell config
-│   │   ├── .zprofile                ← Homebrew shellenv
-│   │   ├── project-icons.zsh        ← project type detection rules
-│   │   ├── tmp.zsh                  ← workspace system
-│   │   ├── local.zsh                ← machine overrides (not tracked)
-│   │   ├── plugins/zsh-defer/       ← deferred loading
-│   │   └── generated/               ← auto-built cache (not tracked)
-│   │       ├── bundle.zsh           ← combined tool inits
-│   │       ├── bundle.zsh.zwc       ← compiled bundle
-│   │       ├── .zcompdump           ← completion dump
-│   │       └── compcache/           ← completion cache
-│   │
-│   ├── ghostty/config               ← terminal config
-│   ├── nvim/init.lua                ← neovim (LazyVim)
-│   ├── aerospace/aerospace.toml     ← window manager
-│   ├── tmux/tmux.conf               ← multiplexer
-│   ├── git/config                   ← git config
-│   ├── git/ignore                   ← global gitignore
-│   ├── bat/config                   ← bat theme
-│   ├── btop/btop.conf               ← system monitor
-│   ├── karabiner/karabiner.json     ← keyboard
-│   ├── mise/config.toml             ← tool versions
-│   ├── gh/config.yml                ← GitHub CLI
-│   └── Brewfile                     ← package manifest
-│
-└── .local/bin/
-    └── halp                         ← quick reference script
-```
-
-<br>
-
-## 🔧 Day-to-Day Usage
-
-### Shell Commands
+Mutation is explicit:
 
 ```bash
-halp              # show all commands, aliases, and keybindings
-regen             # rebuild zsh plugin cache
-reload            # restart shell (exec zsh)
-
-mkcd <dir>        # mkdir + cd in one step
-take <url|dir>    # git clone + cd, or mkdir + cd
-port <number>     # show what's listening on a TCP port
-
-tmp               # interactive workspace picker (fzf)
-tmp <name>        # create or cd into named workspace
-tmp ls            # list all workspaces
-tmp cd [name]     # cd into workspace (fzf picker if no name)
-tmp rm [name]     # delete workspace (fzf multi-select if no name)
-tmp clean         # delete all workspaces
+just apply
 ```
 
-### Keybindings
+`just apply` asks for confirmation before running Homebrew Bundle or chezmoi
+apply. Cleanup has no automatic apply command: Codex must review a generated
+plan with the user first. Cleanup thresholds come from
+`config/cleanup-policy.yaml`.
 
-| Key | Action |
-|-----|--------|
-| `↑` / `↓` | History search (prefix match) |
-| `Ctrl+F` | Fix last mistyped command |
-| `Ctrl+Z` | Toggle suspend/resume |
-| `Ctrl+L` | Clear screen |
-| `Ctrl+W` | Delete word backward |
-| `Alt+B` / `Alt+F` | Move word backward/forward |
-| `Alt+D` | Delete word forward |
+## Storage intelligence
 
-### Brewfile Sync
-
-The Brewfile updates automatically on any `brew install`, `brew uninstall`, or `brew upgrade`. No manual steps needed.
-
-To restore packages on a new machine:
+The storage system inventories and plans; it never removes, moves, uploads,
+offloads, prunes, uninstalls, or changes Git repositories.
 
 ```bash
-brew bundle --file=~/.config/Brewfile
+just storage scan           # normal user-level scan; writes ignored reports only
+just storage optimize       # rank the latest evidence by risk, confidence, and impact
+just storage target 400GiB  # generate five evidence-bounded no-action plans
+just storage git            # summarize repository preservation readiness
+just storage drive          # show Drive local allocation separately from cloud usage
 ```
 
-<br>
+Google Drive for desktop is not installed, so `just storage drive` and the Drive
+half of `just organize inventory` report the mount as unavailable. Reach Drive
+with the rclone `gdrive:` remote instead.
 
-## ✏️ Editing Dotfiles
+`just storage` prints the latest concise status. `just storage scan-system`
+performs a broader read-only metadata scan without invoking `sudo`; inaccessible
+paths remain explicit limitations. Snapshots and local recommendation-review
+state live under ignored `reports/storage/`.
+
+Storage responsibility is intentionally split:
+
+- GitHub: committed source code and repository history.
+- Personal Google Drive: personal documents, finished media, project assets,
+  exports, installers, and archives.
+- `/Volumes/Storage`: projects (`~/dev` links there), archives, and offline
+  copies; see [docs/storage-map.md](docs/storage-map.md).
+- Internal disk: active application data, current containers, and the short
+  list in [docs/home-layout.md](docs/home-layout.md).
+- Regenerable: caches, dependencies, build output, simulators, and downloaded
+  package artifacts.
+
+Pushing a repository does not reclaim local space. Space is reclaimed only after
+remote preservation is verified and the local clone or generated data is
+separately reviewed under an exact, newly approved plan. Uploading an archive and
+making an already-synced Drive item online-only are also separate workflows.
+
+## Whole-machine organization
+
+The organization control layer turns the storage evidence into small, reversible
+batches. Its commands are read-only with respect to the Mac and Drive; they write
+ignored manifests under `reports/organization/` only.
 
 ```bash
-# edit directly — changes are live immediately
-nvim ~/.config/zsh/.zshrc
-reload
-
-# sync changes to chezmoi
-chezmoi re-add ~/.config/zsh/.zshrc
-
-# or edit through chezmoi
-chezmoi edit ~/.config/zsh/.zshrc
-chezmoi apply
-
-# check what's changed
-chezmoi diff
-
-# push updates
-cd ~/.local/share/chezmoi
-git add -A && git commit -m "description" && git push
+just organize inventory        # refresh local + personal Drive metadata manifests
+just organize status           # show headroom gates and exact batch IDs
+just organize plan             # print the ordered no-loss plan
+just organize batch <id>       # inspect every target and blocker in one batch
+just organize verify <id>      # revalidate sources/destinations without changing them
+just organize compare          # compare the newest two inventory snapshots
 ```
 
-### Machine-Local Overrides
+Permanent roles are: `~/dev` for active source, `~/Documents` for active non-code
+work, Desktop as a seven-day inbox, Downloads as a 14-day inbox, and personal
+Google Drive (`me@haydenkoch.com`) for canonical documents, media, assets,
+references, and archives. The controlled Drive root folders are declared in
+`config/organization-policy.yaml`.
 
-Create `~/.config/zsh/local.zsh` for per-machine customizations. This file is sourced but never tracked by chezmoi.
+No general apply command exists. Every copy, metadata move, repository relocation,
+or product-native cleanup requires a separate exact task. Batches stop below 80
+GiB free, target 100 GiB before migration, contain no more than ten targets or 20
+GiB, verify checksums and relative paths, and retain original sources for 30 days.
+
+## New Mac
 
 ```bash
-# example: work machine PATH
-path=(/opt/work-tools/bin $path)
-
-# example: different editor
-export EDITOR="code"
+git clone <repository-url> "$HOME/dev/mac-ops"
+cd "$HOME/dev/mac-ops"
+./scripts/bootstrap             # prints the plan
+./scripts/bootstrap --apply     # performs the approved bootstrap
 ```
 
-### Adding a New Project Type
-
-Edit `~/.config/zsh/project-icons.zsh` and add a line — first match wins:
-
-```zsh
-'remix.config.ts|'$'\ue71e''|cyan'
-```
-
-Format: `filename|nerd-font-icon|color`
-
-Find icons at [nerdfonts.com/cheat-sheet](https://www.nerdfonts.com/cheat-sheet).
-
-<br>
-
-## 📊 Performance
-
-| Metric | Before | After |
-|--------|--------|-------|
-| Startup (cold) | 290ms | 20ms |
-| Startup (warm) | 90ms | 10ms |
-| First prompt | 116ms | 42ms |
-| Input lag | 10ms | 7ms |
-
-Measured with [zsh-bench](https://github.com/romkatv/zsh-bench) and `/usr/bin/time`.
-
-<br>
-
-## 🎨 Theme
-
-[Dracula](https://draculatheme.com) everywhere — terminal, editor, tmux, bat, btop, fzf.
-
-<br>
-
-## 📜 License
-
-These are my personal dotfiles. Fork and adapt freely.
+The bootstrap configures chezmoi to use `dotfiles/` while Git operates from
+the repository root.

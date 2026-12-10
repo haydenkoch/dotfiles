@@ -1,0 +1,21 @@
+version: 1
+name: MBP
+role: primary-development
+platform: macos
+architecture: arm64
+
+expected_shell: /bin/zsh
+
+package_management:
+  system: homebrew
+  runtimes: mise
+  dotfiles: chezmoi
+
+security:
+  filevault: required
+  firewall: required
+  remote_login: disabled
+
+cleanup:
+  policy: config/cleanup-policy.yaml
+  automatic_deletion: false

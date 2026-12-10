@@ -1,0 +1,128 @@
+{
+  "model": "opus",
+  "autoCompactWindow": 200000,
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "medium"
+    },
+    "claude-haiku-5-5": {
+      "effortLevel": "medium",
+      "autoCompactWindow": 100000
+    }
+  },
+  "workflowSizeGuideline": "small",
+  "autoMemoryEnabled": false,
+  "autoDreamEnabled": false,
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/.claude/statusline/statusline-agent.sh"
+  },
+  "skillOverrides": {
+    "firecrawl-agent": "name-only",
+    "firecrawl-company-directories": "name-only",
+    "firecrawl-competitive-intel": "name-only",
+    "firecrawl-crawl": "name-only",
+    "firecrawl-dashboard-reporting": "name-only",
+    "firecrawl-deep-research": "name-only",
+    "firecrawl-demo-walkthrough": "name-only",
+    "firecrawl-developer-index": "name-only",
+    "firecrawl-download": "name-only",
+    "firecrawl-interact": "name-only",
+    "firecrawl-knowledge-base": "name-only",
+    "firecrawl-knowledge-ingest": "name-only",
+    "firecrawl-lead-gen": "name-only",
+    "firecrawl-lead-research": "name-only",
+    "firecrawl-map": "name-only",
+    "firecrawl-market-research": "name-only",
+    "firecrawl-monitor": "name-only",
+    "firecrawl-parse": "name-only",
+    "firecrawl-qa": "name-only",
+    "firecrawl-research-index": "name-only",
+    "firecrawl-research-papers": "name-only",
+    "firecrawl-scrape": "name-only",
+    "firecrawl-search": "name-only",
+    "firecrawl-seo-audit": "name-only",
+    "firecrawl-shop": "name-only",
+    "firecrawl-website-design-clone": "name-only",
+    "firecrawl-workflows": "name-only"
+  },
+  "enabledPlugins": {
+    "firecrawl@claude-plugins-official": false
+  },
+  "permissions": {
+    "ask": [
+      "Bash(git push)",
+      "Bash(git push *)",
+      "Bash(git reset --hard *)",
+      "Bash(git branch -D *)",
+      "Bash(git branch -d *)",
+      "Bash(git branch --delete *)",
+      "Bash(git clean *)",
+      "Bash(git worktree remove *)",
+      "Bash(git worktree prune *)",
+      "Bash(git worktree prune)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh release *)",
+      "Bash(npm publish *)",
+      "Bash(pnpm publish *)",
+      "Bash(pnpm changeset publish *)",
+      "Bash(wrangler deploy *)",
+      "Bash(coder update *)",
+      "Bash(rm -rf *)",
+      "mcp__claude_ai_Gmail__send_message",
+      "mcp__claude_ai_Gmail__reply",
+      "mcp__claude_ai_Gmail__forward",
+      "mcp__claude_ai_Linear__save_issue",
+      "mcp__claude_ai_Linear__save_comment",
+      "mcp__claude_ai_Linear__save_document",
+      "mcp__claude_ai_Linear__save_project",
+      "mcp__claude_ai_Linear__save_status_update"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.*.local)",
+      "Read(**/.env.development)",
+      "Read(**/.env.dev)",
+      "Read(**/.env.test)",
+      "Read(**/.env.staging)",
+      "Read(**/.env.production)",
+      "Read(**/.env.prod)",
+      "Read(**/.env.ci)",
+      "Read(**/.env.preview)",
+      "Read(**/.env.stage)",
+      "Read(**/.env.qa)",
+      "Read(**/.env.uat)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(~/.codex/auth.json)",
+      "Read(~/.claude/.credentials.json)",
+      "Read(~/.t3/userdata/secrets/**)",
+      "Read(//Volumes/Storage/Projects/self-hosted/home-mini-rack/secrets/**)",
+      "Bash(printenv)",
+      "Bash(printenv *)",
+      "Bash(env)",
+      "Bash(op read *)",
+      "Bash(op inject *)",
+      "Bash(op item get *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/agent-guard.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

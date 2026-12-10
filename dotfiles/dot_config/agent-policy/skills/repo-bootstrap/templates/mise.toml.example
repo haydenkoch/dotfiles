@@ -1,0 +1,11 @@
+[tools]
+node = "24"
+pnpm = "<version from packageManager>"
+gitleaks = "latest"
+
+[tasks.check]
+description = "The check agents and CI run before handoff"
+run = ["pnpm lint", "pnpm check", "pnpm test"]
+
+[tasks.dev]
+run = "portless run pnpm dev"

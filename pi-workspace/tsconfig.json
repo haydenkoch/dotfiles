@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2024"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "verbatimModuleSyntax": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "jsx": "react-jsx",
+    "types": ["node", "react"],
+    "baseUrl": ".",
+    "paths": {
+      "@pi-workspace/core": ["packages/core/src/index.ts"],
+      "@pi-workspace/protocol": ["packages/protocol/src/index.ts"],
+      "@pi-workspace/config": ["packages/config/src/index.ts"],
+      "@pi-workspace/storage": ["packages/storage/src/index.ts"],
+      "@pi-workspace/git-adapter": ["packages/git-adapter/src/index.ts"],
+      "@pi-workspace/tmux-adapter": ["packages/tmux-adapter/src/index.ts"],
+      "@pi-workspace/pi-adapter": ["packages/pi-adapter/src/index.ts"],
+      "@pi-workspace/permissions": ["packages/permissions/src/index.ts"],
+      "@pi-workspace/ui-model": ["packages/ui-model/src/index.ts"]
+    }
+  },
+  "include": ["apps/**/*.ts", "apps/**/*.tsx", "packages/**/*.ts", "tests/**/*.ts"],
+  "exclude": ["dist", "node_modules"]
+}

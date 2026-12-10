@@ -1,0 +1,8 @@
+Keys to remove from ~/.claude/settings.json. Everything else stays as it is.
+- effortLevel                      Opus 5.5 ignores a top-level effortLevel. modelSettings now sets effort per model.
+- env.CLAUDE_CODE_SUBAGENT_MODEL   It never reached built-in Explore or Plan. The explorer and implementer agents set their own model.
+- plansDirectory                   It wrote plan files into each repository's docs/plans.
+Merge rules:
+- Keep hooks.SessionStart (herdr-agent-state.sh) and add PreToolUse beside it.
+- enabledPlugins: change only the firecrawl entry; leave the others as they are.
+- statusLine: the old ccusage script stays on disk. Switch back by pointing statusLine at ~/.claude/statusline/statusline.sh.

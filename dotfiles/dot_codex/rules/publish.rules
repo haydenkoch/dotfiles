@@ -1,0 +1,18 @@
+# Publication and destructive commands need the user's go-ahead.
+# Under approval_policy "never" (T3 full access), Codex rejects these instead of asking.
+# Rules match the leading words of a command exactly, so forms such as
+# `git -C dir push` are not covered here. Claude's PreToolUse hook covers them;
+# in Codex they rest on the written policy.
+prefix_rule(pattern=["git", "push"], decision="prompt", justification="Pushing needs the user's go-ahead.")
+prefix_rule(pattern=["git", "reset", "--hard"], decision="prompt", justification="Discards work.")
+prefix_rule(pattern=["git", "branch", ["-D", "-d", "--delete"]], decision="prompt", justification="Deletes a branch.")
+prefix_rule(pattern=["git", "worktree", ["remove", "prune"]], decision="prompt", justification="Deletes a worktree and any ignored files in it.")
+prefix_rule(pattern=["git", "commit", "--no-verify"], decision="forbidden", justification="Fix what the commit hook reports instead of skipping it.")
+prefix_rule(pattern=["git", "commit", "-n"], decision="forbidden", justification="Fix what the commit hook reports instead of skipping it.")
+prefix_rule(pattern=["git", "clean"], decision="prompt", justification="Deletes untracked files.")
+prefix_rule(pattern=["gh", "pr", ["create", "merge"]], decision="prompt", justification="Publishes to GitHub.")
+prefix_rule(pattern=["gh", "release"], decision="prompt", justification="Publishes to GitHub.")
+prefix_rule(pattern=[["npm", "pnpm"], "publish"], decision="prompt", justification="Publishes a package.")
+prefix_rule(pattern=["wrangler", "deploy"], decision="prompt", justification="Deploys.")
+prefix_rule(pattern=["coder", "update"], decision="prompt", justification="Restarts a rack workspace.")
+prefix_rule(pattern=["rm", ["-rf", "-fr", "-r", "-R"]], decision="prompt", justification="Recursive delete.")

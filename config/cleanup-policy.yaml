@@ -1,0 +1,15 @@
+version: 1
+mode: plan-only
+
+thresholds:
+  stale_application_days: 180
+  old_download_days: 60
+  large_file_megabytes: 1024
+  development_cache_megabytes: 500
+
+safety:
+  explicit_approval_required: true
+  prefer_trash: true
+  permanent_delete: false
+  require_absolute_paths: true
+  require_size_and_reason: true

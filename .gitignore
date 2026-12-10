@@ -1,0 +1,7 @@
+.DS_Store
+reports/*
+!reports/.gitkeep
+cleanup-plans/*
+!cleanup-plans/.gitkeep
+*.log
+*.tmp

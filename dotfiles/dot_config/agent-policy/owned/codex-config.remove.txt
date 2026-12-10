@@ -1,0 +1,7 @@
+Remove from ~/.codex/config.toml:
+- (agents.max_concurrent_threads_per_session is now owned: 2, set in config.owned.toml)
+- [agents.backend_architect], [agents.backend_explorer], [agents.backend_implementation_worker], [agents.backend_security_reviewer]
+Remove ~/.codex/agents/backend_*.toml (pinned to retired gpt-5.6 names).
+Retire ~/.codex/skills/claude-delegate (frontend-only CLI wrapper). Cross-vendor review now runs through sol-review (Claude to Sol) or T3 delegate_task (Codex to Claude).
+Move ~/.codex/skills/firecrawl* to the backup folder. They are byte-identical to ~/.agents/skills/firecrawl*, which Codex also reads.
+Replace ~/.codex/fast.config.toml and deep-review.config.toml with the profiles in this folder.

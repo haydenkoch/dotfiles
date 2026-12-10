@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+source "$(dirname "$0")/lib/common.sh"
+
+section "Downloads older than ${OLD_DOWNLOAD_DAYS} days and larger than ${LARGE_FILE_MEGABYTES} MiB"
+if [[ -d "${HOME}/Downloads" ]]; then
+  find "${HOME}/Downloads" -type f -mtime "+${OLD_DOWNLOAD_DAYS}" -size "+${LARGE_FILE_MEGABYTES}M" -print0 2>/dev/null |
+    while IFS= read -r -d '' path; do
+      bytes=$(stat -f '%z' "$path" 2>/dev/null || printf '0')
+      printf '%s\t%s\n' "$bytes" "$path"
+    done | sort -nr | head -50
+fi
+
+printf '\nDevelopment projects are protected and excluded from storage cleanup scans.\n'

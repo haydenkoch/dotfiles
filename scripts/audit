@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+source "$(dirname "$0")/lib/common.sh"
+
+section "System"
+run "macOS" sw_vers
+run "Kernel and architecture" uname -a
+run "Uptime" uptime
+
+section "Storage"
+run "Root filesystem" df -h /
+"${MACOPS_ROOT}/scripts/scan-storage"
+
+section "Packages"
+if has brew; then
+  run "Homebrew Bundle" brew bundle check --file="${BREWFILE}"
+  run "Outdated Homebrew packages" brew outdated
+else
+  printf 'Homebrew is not installed.\n'
+fi
+
+section "Dotfiles"
+if has chezmoi; then
+  run "Chezmoi status" chezmoi --source "${CHEZMOI_SOURCE}" --working-tree "${MACOPS_ROOT}" status
+  run "Chezmoi doctor" chezmoi --source "${CHEZMOI_SOURCE}" --working-tree "${MACOPS_ROOT}" doctor
+else
+  printf 'chezmoi is not installed.\n'
+fi
+
+section "Development"
+"${MACOPS_ROOT}/scripts/scan-development"
+
+section "Listening TCP ports"
+if has lsof; then
+  run "Listeners" lsof -nP -iTCP -sTCP:LISTEN
+fi

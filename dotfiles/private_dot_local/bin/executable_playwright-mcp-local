@@ -1,0 +1,31 @@
+#!/bin/sh
+set -eu
+umask 077
+
+# MCP credentials stay outside chezmoi and the individual client configs.
+token_file="$HOME/.config/playwright-mcp/extension-token"
+if [ ! -r "$token_file" ]; then
+    printf '%s\n' 'Missing local Playwright extension token.' >&2
+    exit 1
+fi
+unset PLAYWRIGHT_MCP_EXTENSION_TOKEN
+PLAYWRIGHT_MCP_EXTENSION_TOKEN=
+IFS= read -r PLAYWRIGHT_MCP_EXTENSION_TOKEN < "$token_file" || :
+if [ -z "$PLAYWRIGHT_MCP_EXTENSION_TOKEN" ]; then
+    printf '%s\n' 'Empty local Playwright extension token.' >&2
+    exit 1
+fi
+output_dir="$HOME/.local/state/playwright-mcp/output"
+mkdir -p "$output_dir"
+
+# Resolve with npm, then replace this launcher with Node so npm does not remain
+# as an extra process for the whole agent session.
+mcp_entrypoint=$(/opt/homebrew/bin/npx -y --package=@playwright/mcp@latest \
+    --call 'command -v playwright-mcp')
+if [ -z "$mcp_entrypoint" ] || [ ! -f "$mcp_entrypoint" ]; then
+    printf '%s\n' 'Could not resolve the Playwright MCP entrypoint.' >&2
+    exit 1
+fi
+export PLAYWRIGHT_MCP_EXTENSION_TOKEN
+exec /opt/homebrew/bin/node "$mcp_entrypoint" \
+    --extension --profile-dir-name=Default --output-dir "$output_dir" "$@"
